@@ -4,6 +4,9 @@
 # (pipeline/cogeval_generate_b.py: temperature .8, top-k 50, top-p .95). A shard takes every <shards in all>-th problem, so every task has responses from every
 # GPU and both machines. The script skips the problems already in the traces, so a shard that failed (out of memory) is run again with half the batch.
 cd $HOME/TaskRSI; PY=$HOME/reasoning-env/bin/python; export HF_HUB_OFFLINE=1; J=$1; S0=$2; NS=$3; CAP=$4; BATCH=$5; CHUNK=$6; GPUS=${7:-"0 1 2 3"}; OUT=runs/${J}_qwen; mkdir -p $OUT
+# runs/override_<jobs name>, if present, is read here and can set NS, S0 or BATCH for this machine. It is used to hand part of one machine's share to the other:
+# with NS=16 this machine runs shards S0 .. S0+3 of 16, half of what shards S0 .. S0+3 of 8 hold, and the other machine runs shards S0+8 .. S0+11 of 16.
+[ -f runs/override_$J ] && { source runs/override_$J; echo "$(date +%H:%M) $(hostname) gen $J: override read, shards $S0 .. $((S0 + 3)) of $NS, batch $BATCH" >> runs/driver.txt; }
 for g in $GPUS; do
   ( S=$((S0 + g)); B=$BATCH; rc=1
     for try in 1 2 3; do

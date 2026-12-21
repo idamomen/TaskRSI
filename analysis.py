@@ -25,17 +25,17 @@ first half of one task with the second half of the other (and the reverse, avera
    which needs no states. If the map does not beat it, what the map says about accuracy may be no more than how long the model writes.
 P  Placing (sealed). Similarity of each sealed graph and logic task with each stored benchmark (benchmark reading from its pooled stored run ends).
    Stated before unsealing: graph tasks nearer to CogEval and TSP than to 3-SAT; logic tasks nearer to 3-SAT than to TSP. Intervals over generators."""
-import glob, json, sys
+import glob, json, os, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.stats import rankdata, spearmanr
 from sklearn.feature_extraction.text import TfidfVectorizer
 from taskrsi import readings as RD
 from taskrsi.field import stats, add, fit
-HERE = Path(__file__).parent; part, mode = sys.argv[1], sys.argv[2]; UNSEAL = mode == "sealed"; RNG = np.random.default_rng(0); LOG = []; K = 5
+HERE = Path(__file__).parent; part, mode = sys.argv[1], sys.argv[2]; UNSEAL = mode == "sealed"; RNG = np.random.default_rng(0); LOG = []; K = 5; TAG = os.environ.get("TASKRSI_TAG", "")          # TAG: a suffix for the outputs of a test on part of the data
 PATTERN = HERE / "results" / "runends_pilot_*.npz" if part == "pilot" else HERE / "runs" / "runends" / f"*_{part}_*.npz"
 def say(*a):
-    s = " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s); open(HERE / "results" / f"analysis_{part}_{mode}.txt", "w").write("\n".join(LOG) + "\n")
+    s = " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s); open(HERE / "results" / f"analysis_{part}{TAG}_{mode}.txt", "w").write("\n".join(LOG) + "\n")
 # ---------------- data
 R = RD.load_runends(PATTERN, unseal=UNSEAL); mu, sd = RD.scaling(R); tasks, V, N = RD.task_readings(R, mu, sd); gen = np.array([t[0] for t in tasks]); T = len(tasks)
 sealed = np.array([g in RD.SEALED for g in gen]); opn = ~sealed; READ = [r for r in RD.READINGS if np.isfinite(V[r]["all"]).all()]
@@ -109,7 +109,7 @@ if mode == "open":
     el = np.abs(predict_len(ok, ok) - acc[ok]); say(f"  error of the mean of the other open tasks {eb.mean():.3f} | of the {K} nearest by text {et.mean():.3f} | from the task's own response lengths, which needs no states (for the record) {el.mean():.3f}"); E = {}
     for r in READ: E[r] = float(np.abs(predict(SIM[r], ok, ok) - acc[ok]).mean()); say(f"  {r}: error {E[r]:.3f}")
     best = min(E, key=E.get); RES.update(frozen_reading=best, open_errors=E, open_error_text=float(et.mean()), open_error_mean=float(eb.mean())); say(f"  -> frozen for the sealed tasks: {best}, {K} nearest open tasks")
-    json.dump(RES, open(HERE / "design" / f"frozen_{part}.json", "w"), indent=1)
+    json.dump(RES, open(HERE / "design" / f"frozen_{part}{TAG}.json", "w"), indent=1)
 else:
     FZ = json.load(open(HERE / "design" / f"frozen_{part}.json")); r = FZ["frozen_reading"]; SL = np.flatnonzero(sealed & np.isfinite(acc)); assert len(SL), "score the sealed generators first: python score.py <part> --unseal"
     say(f"\n===== 3. accuracy of the sealed tasks from where they land (reading frozen on the open tasks: {r}; {K} nearest open tasks)"); ok = OPEN[np.isfinite(acc[OPEN])]

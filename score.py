@@ -1,6 +1,7 @@
 """score.py <part> [--unseal]: scores the responses of one part of the sample (pilot, main).
 
-Reads runs/<part>_qwen/<server>/traces_shard*.jsonl (copied from the two servers by server/fetch.sh) and jobs/<part>.jsonl.
+Reads runs/<part>_qwen/<server>/traces_shard*.jsonl (copied from the two servers by server/fetch.sh) and jobs/<part>.jsonl. For the main run the three
+files of problems are read together (main_a, main_b, main_c).
 A Reasoning Gym problem is scored with the generator's own scorer against the problem stored when the jobs were built (jobs/<part>_entries.pkl). Without
 that file (the pilot) the problem is made again from its generator, setting and seed; four generators do not make the same problem again in a new process, and
 their responses are scored against the stored reference answer.
@@ -15,8 +16,10 @@ from pathlib import Path
 from taskrsi import tasks as T
 HERE = Path(__file__).parent; part = sys.argv[1]; UNSEAL = "--unseal" in sys.argv; (HERE / "results").mkdir(exist_ok=True)
 SEALED = set(json.load(open(HERE / "design" / "sealed.json"))["sealed"]); JOBS = {}
-for l in open(HERE / "jobs" / f"{part}.jsonl"):
-    j = json.loads(l); JOBS[j["key"]] = j
+NAMES = [part] if (HERE / "jobs" / f"{part}.jsonl").exists() else [f"{part}_{c}" for c in "abc"]          # the main run has three files of problems: main_a, main_b, main_c
+for nm in NAMES:
+    for l in open(HERE / "jobs" / f"{nm}.jsonl"):
+        j = json.loads(l); JOBS[j["key"]] = j
 SAT = None; DS = {}; EP = HERE / "jobs" / f"{part}_entries.pkl"; ENT = pickle.load(open(EP, "rb")) if EP.exists() else None
 def sat_score(key, ans):
     global SAT
@@ -27,7 +30,7 @@ def sat_score(key, ans):
     v = {int(a): b.upper() == "T" for a, b in re.findall(r"x(\d+)\s*=\s*([TFtf])", line)}
     return float(len(v) >= I["n"] and all(any(v[abs(x)] == (x > 0) for x in c) for c in I["clauses"]))
 rows = []; n_bad = 0
-for f in sorted(glob.glob(str(HERE / "runs" / f"{part}_qwen" / "*" / "traces_shard*.jsonl"))):
+for f in sorted(x for nm in NAMES for x in glob.glob(str(HERE / "runs" / f"{nm}_qwen" / "*" / "traces_shard*.jsonl"))):
     server = Path(f).parent.name; shard = int(re.search(r"shard(\d+)", f).group(1))
     for l in open(f):
         r = json.loads(l); j = JOBS[r["key"]]; text = r.get("text") or ""; resp = r.get("response"); reas = text.split("</think>")[0]
