@@ -1,0 +1,12 @@
+===== A and B. the stored 3-SAT problems run again (distance of average states in SD of the CogEval run ends; cosine of the fields with the relaxation removed)
+  n4: stored 24 responses, 31,430 run ends | new on h100 12 responses, 18,533 run ends | new on a100 12, 16,445
+     average state | new h100 against stored 0.023 | new a100 against stored 0.015 | h100 against a100 0.023 | yardsticks: two halves of the stored responses 0.022, the other 3-SAT size 0.057, TSP 0.239
+     field         | new h100 against stored 0.974 | new a100 against stored 0.976 | h100 against a100 0.962 | yardsticks: two halves of the stored responses 0.968, the other 3-SAT size 0.937, TSP 0.585
+  n6: stored 24 responses, 37,036 run ends | new on h100 12 responses, 21,395 run ends | new on a100 12, 20,148
+     average state | new h100 against stored 0.028 | new a100 against stored 0.019 | h100 against a100 0.020 | yardsticks: two halves of the stored responses 0.024, the other 3-SAT size 0.060, TSP 0.231
+     field         | new h100 against stored 0.977 | new a100 against stored 0.980 | h100 against a100 0.970 | yardsticks: two halves of the stored responses 0.969, the other 3-SAT size 0.931, TSP 0.563
+
+===== C. where the new tasks sit (all Reasoning Gym responses of the pilot pooled; distance of average states in SD of the CogEval run ends)
+  run ends: h100 695,631 of 584 responses, a100 674,695 of 582 | h100 against a100 0.013
+  against the stored benchmarks: cogeval 0.165 | sat 0.158 | tsp 0.207 | aime 0.141 | schema 0.260 | between stored benchmarks: cogeval-sat 0.203 | cogeval-tsp 0.245 | sat-tsp 0.216 | cogeval-schema 0.261
+  spread of the run ends per component, new tasks against CogEval (ratio of SD, median over the 48 components): 0.96

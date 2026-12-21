@@ -1,0 +1,1698 @@
+{
+ "rule": "README, 'Rules fixed before the pilot was read'",
+ "target_tokens": 120000,
+ "tasks": [
+  {
+   "generator": "ab",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 7255,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "acre",
+   "setting": "d",
+   "category": "induction",
+   "sealed": 0,
+   "pilot_tokens": 2178,
+   "pilot_finished": 1.0,
+   "problems": 56
+  },
+  {
+   "generator": "advanced_geometry",
+   "setting": "d",
+   "category": "geometry",
+   "sealed": 0,
+   "pilot_tokens": 3372,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "advanced_geometry",
+   "setting": "c1",
+   "category": "geometry",
+   "sealed": 0,
+   "pilot_tokens": 6560,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "aiw",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 992,
+   "pilot_finished": 1.0,
+   "problems": 122
+  },
+  {
+   "generator": "aiw",
+   "setting": "c1",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 2230,
+   "pilot_finished": 1.0,
+   "problems": 54
+  },
+  {
+   "generator": "arc_1d",
+   "setting": "d",
+   "category": "arc",
+   "sealed": 0,
+   "pilot_tokens": 6579,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "arc_1d",
+   "setting": "c0",
+   "category": "arc",
+   "sealed": 0,
+   "pilot_tokens": 6588,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "arc_agi",
+   "setting": "d",
+   "category": "arc",
+   "sealed": 1,
+   "pilot_tokens": 7884,
+   "pilot_finished": 0.25,
+   "problems": 48
+  },
+  {
+   "generator": "base_conversion",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 1222,
+   "pilot_finished": 1.0,
+   "problems": 99
+  },
+  {
+   "generator": "base_conversion",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 3234,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "basic_arithmetic",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 208,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "basic_arithmetic",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 331,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "bf",
+   "setting": "c1",
+   "category": "code",
+   "sealed": 0,
+   "pilot_tokens": 2684,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "bf",
+   "setting": "c0",
+   "category": "code",
+   "sealed": 0,
+   "pilot_tokens": 7754,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "binary_alternation",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 2960,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "binary_alternation",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 7786,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "binary_matrix",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5248,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "binary_matrix",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6673,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "bitwise_arithmetic",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 3121,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "bitwise_arithmetic",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 3706,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "caesar_cipher",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6060,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "calendar_arithmetic",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 1622,
+   "pilot_finished": 1.0,
+   "problems": 74
+  },
+  {
+   "generator": "calendar_arithmetic",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 2098,
+   "pilot_finished": 1.0,
+   "problems": 58
+  },
+  {
+   "generator": "chain_sum",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 144,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "chain_sum",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 334,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "circuit_logic",
+   "setting": "c1",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 3449,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "circuit_logic",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 4109,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "codeio",
+   "setting": "c0",
+   "category": "code",
+   "sealed": 0,
+   "pilot_tokens": 1504,
+   "pilot_finished": 1.0,
+   "problems": 80
+  },
+  {
+   "generator": "codeio",
+   "setting": "d",
+   "category": "code",
+   "sealed": 0,
+   "pilot_tokens": 5750,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "coin_flip",
+   "setting": "c0",
+   "category": "probability",
+   "sealed": 0,
+   "pilot_tokens": 514,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "coin_flip",
+   "setting": "d",
+   "category": "probability",
+   "sealed": 0,
+   "pilot_tokens": 1340,
+   "pilot_finished": 1.0,
+   "problems": 90
+  },
+  {
+   "generator": "color_cube_rotation",
+   "setting": "c0",
+   "category": "cognition",
+   "sealed": 1,
+   "pilot_tokens": 5417,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "color_cube_rotation",
+   "setting": "c1",
+   "category": "cognition",
+   "sealed": 1,
+   "pilot_tokens": 6460,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "complex_arithmetic",
+   "setting": "c0",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 428,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "complex_arithmetic",
+   "setting": "c1",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 2444,
+   "pilot_finished": 0.75,
+   "problems": 50
+  },
+  {
+   "generator": "count_bits",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 1415,
+   "pilot_finished": 1.0,
+   "problems": 85
+  },
+  {
+   "generator": "count_bits",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 5599,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "count_primes",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4874,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "count_primes",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4977,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "countdown",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 2796,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "course_schedule",
+   "setting": "d",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 3415,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "course_schedule",
+   "setting": "c1",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 7750,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "cryptarithm",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6478,
+   "pilot_finished": 0.25,
+   "problems": 48
+  },
+  {
+   "generator": "decimal_arithmetic",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 3942,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "decimal_arithmetic",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 6911,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "decimal_chain_sum",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 340,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "decimal_chain_sum",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 2122,
+   "pilot_finished": 1.0,
+   "problems": 57
+  },
+  {
+   "generator": "dice",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 4765,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "dice",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 6742,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "emoji_mystery",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6057,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "emoji_mystery",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6707,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "family_relationships",
+   "setting": "c1",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 312,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "family_relationships",
+   "setting": "c0",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 665,
+   "pilot_finished": 1.0,
+   "problems": 181
+  },
+  {
+   "generator": "figlet_font",
+   "setting": "d",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 1655,
+   "pilot_finished": 1.0,
+   "problems": 73
+  },
+  {
+   "generator": "figlet_font",
+   "setting": "c0",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 2108,
+   "pilot_finished": 1.0,
+   "problems": 57
+  },
+  {
+   "generator": "fraction_simplification",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 654,
+   "pilot_finished": 1.0,
+   "problems": 184
+  },
+  {
+   "generator": "fraction_simplification",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 1414,
+   "pilot_finished": 1.0,
+   "problems": 85
+  },
+  {
+   "generator": "futoshiki",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 5912,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "game_of_life",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 7006,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "gcd",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 691,
+   "pilot_finished": 1.0,
+   "problems": 174
+  },
+  {
+   "generator": "gcd",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 1356,
+   "pilot_finished": 1.0,
+   "problems": 89
+  },
+  {
+   "generator": "graph_color",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 2294,
+   "pilot_finished": 1.0,
+   "problems": 53
+  },
+  {
+   "generator": "graph_color",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3366,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "group_anagrams",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 1286,
+   "pilot_finished": 1.0,
+   "problems": 94
+  },
+  {
+   "generator": "group_anagrams",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4804,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "gsm_symbolic",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 468,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "intermediate_integration",
+   "setting": "d",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 772,
+   "pilot_finished": 1.0,
+   "problems": 156
+  },
+  {
+   "generator": "intermediate_integration",
+   "setting": "c1",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 2046,
+   "pilot_finished": 1.0,
+   "problems": 59
+  },
+  {
+   "generator": "isomorphic_strings",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 921,
+   "pilot_finished": 1.0,
+   "problems": 131
+  },
+  {
+   "generator": "isomorphic_strings",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6065,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "jugs",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 1249,
+   "pilot_finished": 1.0,
+   "problems": 97
+  },
+  {
+   "generator": "jugs",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5446,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "kakurasu",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6074,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "kakurasu",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 7368,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "knight_swap",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6857,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "knights_knaves",
+   "setting": "d",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 651,
+   "pilot_finished": 1.0,
+   "problems": 185
+  },
+  {
+   "generator": "knights_knaves",
+   "setting": "c1",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 1854,
+   "pilot_finished": 1.0,
+   "problems": 65
+  },
+  {
+   "generator": "largest_island",
+   "setting": "d",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 2332,
+   "pilot_finished": 1.0,
+   "problems": 52
+  },
+  {
+   "generator": "largest_island",
+   "setting": "c1",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 6117,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "lcm",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 606,
+   "pilot_finished": 1.0,
+   "problems": 199
+  },
+  {
+   "generator": "lcm",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 2286,
+   "pilot_finished": 1.0,
+   "problems": 53
+  },
+  {
+   "generator": "leg_counting",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 204,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "leg_counting",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 1064,
+   "pilot_finished": 1.0,
+   "problems": 113
+  },
+  {
+   "generator": "letter_counting",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 496,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "letter_counting",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 667,
+   "pilot_finished": 1.0,
+   "problems": 180
+  },
+  {
+   "generator": "letter_jumble",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4684,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "letter_jumble",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6352,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "list_functions",
+   "setting": "d",
+   "category": "induction",
+   "sealed": 0,
+   "pilot_tokens": 4414,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "mahjong_puzzle",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 5913,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "mahjong_puzzle",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 7631,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "manipulate_matrix",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3286,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "manipulate_matrix",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5593,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "maze",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 4856,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "maze",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6463,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "mini_sudoku",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 1,
+   "pilot_tokens": 1958,
+   "pilot_finished": 1.0,
+   "problems": 62
+  },
+  {
+   "generator": "mini_sudoku",
+   "setting": "d",
+   "category": "games",
+   "sealed": 1,
+   "pilot_tokens": 4446,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "modulo_grid",
+   "setting": "c0",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 6873,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "n_queens",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 4306,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "n_queens",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 4450,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "needle_haystack",
+   "setting": "d",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 239,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "needle_haystack",
+   "setting": "c1",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 1175,
+   "pilot_finished": 1.0,
+   "problems": 103
+  },
+  {
+   "generator": "number_filtering",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 626,
+   "pilot_finished": 1.0,
+   "problems": 192
+  },
+  {
+   "generator": "number_filtering",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 2517,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "number_format",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 1023,
+   "pilot_finished": 1.0,
+   "problems": 118
+  },
+  {
+   "generator": "number_format",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 2984,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "number_sequence",
+   "setting": "d",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 1096,
+   "pilot_finished": 1.0,
+   "problems": 110
+  },
+  {
+   "generator": "number_sequence",
+   "setting": "c0",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 1775,
+   "pilot_finished": 1.0,
+   "problems": 68
+  },
+  {
+   "generator": "number_sorting",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 853,
+   "pilot_finished": 1.0,
+   "problems": 141
+  },
+  {
+   "generator": "palindrome_generation",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 1834,
+   "pilot_finished": 1.0,
+   "problems": 66
+  },
+  {
+   "generator": "palindrome_generation",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 7030,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "palindrome_partitioning",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 899,
+   "pilot_finished": 1.0,
+   "problems": 134
+  },
+  {
+   "generator": "palindrome_partitioning",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4862,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "path_star",
+   "setting": "c0",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 901,
+   "pilot_finished": 1.0,
+   "problems": 134
+  },
+  {
+   "generator": "path_star",
+   "setting": "d",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 2209,
+   "pilot_finished": 1.0,
+   "problems": 55
+  },
+  {
+   "generator": "polynomial_equations",
+   "setting": "c1",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 2261,
+   "pilot_finished": 1.0,
+   "problems": 54
+  },
+  {
+   "generator": "polynomial_equations",
+   "setting": "d",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 3413,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "polynomial_multiplication",
+   "setting": "d",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 2077,
+   "pilot_finished": 1.0,
+   "problems": 58
+  },
+  {
+   "generator": "polynomial_multiplication",
+   "setting": "c0",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 2441,
+   "pilot_finished": 1.0,
+   "problems": 50
+  },
+  {
+   "generator": "pool_matrix",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 2908,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "pool_matrix",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5919,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "power_function",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 2864,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "power_function",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 4796,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "prime_factorization",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 445,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "prime_factorization",
+   "setting": "c1",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 822,
+   "pilot_finished": 1.0,
+   "problems": 146
+  },
+  {
+   "generator": "products",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 177,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "products",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 1,
+   "pilot_tokens": 1660,
+   "pilot_finished": 1.0,
+   "problems": 73
+  },
+  {
+   "generator": "propositional_logic",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 369,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "propositional_logic",
+   "setting": "d",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 2446,
+   "pilot_finished": 1.0,
+   "problems": 50
+  },
+  {
+   "generator": "quantum_lock",
+   "setting": "c1",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 4498,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "quantum_lock",
+   "setting": "d",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 5581,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "ransom_note",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 870,
+   "pilot_finished": 1.0,
+   "problems": 139
+  },
+  {
+   "generator": "ransom_note",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3101,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "rearc",
+   "setting": "c0",
+   "category": "arc",
+   "sealed": 0,
+   "pilot_tokens": 5139,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "rearc",
+   "setting": "d",
+   "category": "arc",
+   "sealed": 0,
+   "pilot_tokens": 5969,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "rectangle_count",
+   "setting": "d",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 2009,
+   "pilot_finished": 1.0,
+   "problems": 60
+  },
+  {
+   "generator": "rectangle_count",
+   "setting": "c1",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 3603,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "rotate_matrix",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 1645,
+   "pilot_finished": 1.0,
+   "problems": 73
+  },
+  {
+   "generator": "rotate_matrix",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 4519,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "rotten_oranges",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 4535,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "rotten_oranges",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 5688,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "rubiks_cube",
+   "setting": "c0",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 6119,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "rubiks_cube",
+   "setting": "d",
+   "category": "cognition",
+   "sealed": 0,
+   "pilot_tokens": 6970,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "self_reference",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 5262,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "self_reference",
+   "setting": "c1",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 6112,
+   "pilot_finished": 0.67,
+   "problems": 48
+  },
+  {
+   "generator": "sentence_reordering",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 1088,
+   "pilot_finished": 1.0,
+   "problems": 111
+  },
+  {
+   "generator": "sentence_reordering",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 1,
+   "pilot_tokens": 1490,
+   "pilot_finished": 1.0,
+   "problems": 81
+  },
+  {
+   "generator": "shortest_path",
+   "setting": "d",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 4164,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "shortest_path",
+   "setting": "c1",
+   "category": "graphs",
+   "sealed": 1,
+   "pilot_tokens": 6910,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "simple_equations",
+   "setting": "d",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 523,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "simple_equations",
+   "setting": "c1",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 3628,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "simple_geometry",
+   "setting": "d",
+   "category": "geometry",
+   "sealed": 0,
+   "pilot_tokens": 1077,
+   "pilot_finished": 1.0,
+   "problems": 112
+  },
+  {
+   "generator": "simple_geometry",
+   "setting": "c1",
+   "category": "geometry",
+   "sealed": 0,
+   "pilot_tokens": 3510,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "simple_integration",
+   "setting": "c0",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 414,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "simple_integration",
+   "setting": "d",
+   "category": "algebra",
+   "sealed": 0,
+   "pilot_tokens": 676,
+   "pilot_finished": 1.0,
+   "problems": 178
+  },
+  {
+   "generator": "sokoban",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 7029,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "sokoban",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 7888,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "spell_backward",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 224,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "spell_backward",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 624,
+   "pilot_finished": 1.0,
+   "problems": 193
+  },
+  {
+   "generator": "spiral_matrix",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5259,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "spiral_matrix",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6564,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "string_insertion",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4280,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "string_insertion",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6966,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "string_manipulation",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3286,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "string_manipulation",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6051,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "string_splitting",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 6285,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "string_splitting",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 7116,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "string_synthesis",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 5697,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "string_synthesis",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 7229,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "sudoku",
+   "setting": "c1",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 7640,
+   "pilot_finished": 0.25,
+   "problems": 48
+  },
+  {
+   "generator": "survo",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 3764,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "survo",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 4894,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "syllogism",
+   "setting": "c1",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 468,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "syllogism",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 636,
+   "pilot_finished": 1.0,
+   "problems": 189
+  },
+  {
+   "generator": "time_intervals",
+   "setting": "c0",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 778,
+   "pilot_finished": 1.0,
+   "problems": 155
+  },
+  {
+   "generator": "time_intervals",
+   "setting": "d",
+   "category": "arithmetic",
+   "sealed": 0,
+   "pilot_tokens": 5491,
+   "pilot_finished": 0.5,
+   "problems": 48
+  },
+  {
+   "generator": "tower_of_hanoi",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 1961,
+   "pilot_finished": 1.0,
+   "problems": 62
+  },
+  {
+   "generator": "tower_of_hanoi",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 6398,
+   "pilot_finished": 0.67,
+   "problems": 48
+  },
+  {
+   "generator": "tsumego",
+   "setting": "d",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 4496,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "tsumego",
+   "setting": "c0",
+   "category": "games",
+   "sealed": 0,
+   "pilot_tokens": 5495,
+   "pilot_finished": 0.75,
+   "problems": 48
+  },
+  {
+   "generator": "word_ladder",
+   "setting": "c0",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3883,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "word_ladder",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 4515,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "word_sequence_reversal",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 436,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "word_sequence_reversal",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 1300,
+   "pilot_finished": 1.0,
+   "problems": 93
+  },
+  {
+   "generator": "word_sorting",
+   "setting": "d",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 1476,
+   "pilot_finished": 1.0,
+   "problems": 82
+  },
+  {
+   "generator": "word_sorting",
+   "setting": "c1",
+   "category": "algorithmic",
+   "sealed": 0,
+   "pilot_tokens": 3098,
+   "pilot_finished": 1.0,
+   "problems": 48
+  },
+  {
+   "generator": "zebra_puzzles",
+   "setting": "c0",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 378,
+   "pilot_finished": 1.0,
+   "problems": 200
+  },
+  {
+   "generator": "zebra_puzzles",
+   "setting": "d",
+   "category": "logic",
+   "sealed": 1,
+   "pilot_tokens": 2959,
+   "pilot_finished": 1.0,
+   "problems": 48
+  }
+ ]
+}

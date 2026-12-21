@@ -1,0 +1,20 @@
+===== A. pilot: 1166 responses of 293 tasks (101 generators), 4,388,824 generated tokens; 48 responses to stored 3-SAT problems
+  a100: tokens per second per GPU at the end of each shard [320, 215, 247, 340] | responses 582, mean length 3728, hit the limit 0.18
+  h100: tokens per second per GPU at the end of each shard [315, 329, 318, 302] | responses 584, mean length 3800, hit the limit 0.20
+  generated tokens per response: mean 3764 | 10th, 25th, 50th, 75th, 90th percentile [408, 992, 3143, 6770, 8000] | hit the limit of 8,000: 0.186
+  finished responses with <answer> tags: 0.939 | tasks where fewer than half of the finished responses have tags: [('acre', 'd'), ('codeio', 'd'), ('countdown', 'd'), ('cryptarithm', 'c0'), ('mini_sudoku', 'd'), ('number_filtering', 'c0'), ('number_filtering', 'c1'), ('number_format', 'c0'), ('number_format', 'c1'), ('number_format', 'd'), ('number_sorting', 'c0'), ('number_sorting', 'd'), ('word_sequence_reversal', 'c0'), ('word_sequence_reversal', 'd')]
+
+===== B. the stored 3-SAT problems (3 variables-to-clauses ratio 3.0, 4 and 6 variables; the stored run: accuracy 1.00, 4,150 and 4,454 generated tokens)
+  a100 n4: 12 responses | accuracy 1.00 | mean generated tokens 4163 | hit the limit 0.00
+  a100 n6: 12 responses | accuracy 0.92 | mean generated tokens 4870 | hit the limit 0.08
+  h100 n4: 12 responses | accuracy 1.00 | mean generated tokens 4742 | hit the limit 0.00
+  h100 n6: 12 responses | accuracy 0.92 | mean generated tokens 5014 | hit the limit 0.08
+
+===== C. per task | open tasks: 215 | accuracy over open tasks: mean 0.55, at 0: 0.23, at 1: 0.32, between: 0.45
+  by category (open tasks): algebra 0.74 (18 tasks, 1595 tokens) | algorithmic 0.51 (81 tasks, 4328 tokens) | arc 0.33 (6 tasks, 6202 tokens) | arithmetic 0.86 (40 tasks, 2143 tokens) | code 0.04 (6 tasks, 4844 tokens) | cognition 0.36 (16 tasks, 3057 tokens) | games 0.35 (37 tasks, 6186 tokens) | geometry 0.75 (6 tasks, 3450 tokens) | induction 0.62 (2 tasks, 3296 tokens) | probability 1.00 (3 tasks, 838 tokens)
+  by setting (all tasks): c0: finished 0.83, tokens 3571, accuracy 0.57 | c1: finished 0.78, tokens 4069, accuracy 0.50 | d: finished 0.83, tokens 3658, accuracy 0.57
+
+===== D. the main run by the fixed rules (a setting qualifies if at least half of its pilot responses finished; the shortest and the longest qualifying setting; else the most finished one)
+  188 tasks of 101 generators (49 tasks sealed) | 15,535 problems | expected generated tokens 35,778,450 | generators with no qualifying setting: ['arc_agi', 'cryptarithm', 'sudoku']
+  problems per task: 48 for 106 tasks, 200 for 21, between for 61 | expected tokens per task: median 156,480
+  settings used: {'d': 74, 'c0': 58, 'c1': 56} | generators with two settings: 87

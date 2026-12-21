@@ -30,6 +30,27 @@ Every generator at every valid setting, 4 problems each, up to 8,000 new tokens,
 - **Problems per task.** Enough for 120,000 generated tokens by the pilot's mean length, at least 48 and at most 200.
 - **Sealed tasks.** 26 of the 101 generators, drawn with a fixed seed before any response was read (`design/sealed.json`): every generator of the categories graphs and logic, and 13 single generators. Their responses are generated in the main run but are not scored or loaded until the map and the prediction rule are frozen in a commit. The pilot report shows their response lengths only.
 
+### What the pilot showed (1,166 responses of 293 task settings, 4.4 million generated tokens)
+
+- **The pipeline reproduces the stored data.** The 48 stored 3-SAT problems were run again. The average state of the new responses differs from the stored ones by 0.015 to 0.028 SD, which is what two halves of the stored responses differ by (0.022 to 0.024). Another 3-SAT size is at 0.06 and TSP at 0.23. The fields agree at 0.97 to 0.98 (two stored halves: 0.97).
+- **The two servers agree.** H100 against A100: 0.02 SD on the 3-SAT problems, 0.013 SD on all new tasks pooled.
+- **The CogEval coordinates see most but not all.** At layer 16 the 48 CogEval components hold 0.36 of the token-level variance of the new tasks, and the 48 best components for the new tasks would hold 0.45. The main run therefore stores 96 coordinates: the 48 of CogEval, then 48 fitted on the pilot (`pipeline/basis96_qwen.npz`). They hold 0.55, and 0.54 on the half of the pilot not used for the fit. The first 48 coordinates and the clusters are unchanged, so everything stays comparable with the stored benchmarks.
+- **Responses.** Mean 3,764 generated tokens, median 3,143; 19% hit the limit of 8,000. Speed about 320 tokens per second per GPU.
+- **Accuracy varies.** Over the 215 open task settings: mean 0.55, at 0 for 23%, at 1 for 32%.
+
+Logs: `results/pilot_report.txt`, `results/pilot_states.txt`, `results/pilot_tasks.csv`.
+
+### Changes made after the pilot and before the main run
+
+- **Answers without tags.** 6% of the finished pilot responses give the answer as plain final text. The whole final text is then read as the answer (`score`). The strict reading, which gives 0 without tags, is kept beside it (`score_strict`). This was decided from the format of the open generators, not from any result.
+- **Problems stored when built.** Four generators (codeio, isomorphic_strings, polynomial_multiplication, ransom_note) do not make the same problem again in a new process. Their pilot responses are scored against the stored reference answer. For the main run every problem is stored with its metadata (`jobs/main_entries.pkl`).
+- **Repeated problems.** A generator with few distinct problems at a setting repeats them. The responses to a repeated problem are separate samples, as in the stored CogEval set. Five tasks have fewer than 24 distinct problems (propositional_logic, tower_of_hanoi, coin_flip, sokoban and n_queens at their easiest setting).
+- **Memory.** The A100s ran out of memory at a batch of 32 with long responses. A shard that fails is run again with half the batch, and the launcher records the exit code of the generation.
+
+### The main run
+
+188 tasks of 101 generators (87 generators at two settings), 15,522 problems, about 36 million generated tokens expected. 49 of the tasks belong to sealed generators. Design: `design/main.json`, made by `pilot_report.py` with the rules above. The problems are in three files by expected length of the responses, each spread over all eight GPUs.
+
 ## The three questions, and what counts against the picture
 
 All readings are per task: the average run-end state at layer 16, and the linear field with the relaxation and the mean map of all tasks removed. The other descriptions (Koopman operators) are built in the dictionary of the companion project from the same files.
@@ -59,9 +80,10 @@ pipeline/            generation and state scripts of the earlier benchmarks, Cog
 server/              launch scripts for the two GPU servers
 score.py             scores the responses
 pilot_report.py      pilot: speed, lengths, checks, and the design of the main run by the fixed rules
+pilot_states.py      pilot: stored 3-SAT states reproduced, the two servers, where the new tasks sit
 results/             logs and tables
 ```
 
 ## Status
 
-- Pilot running.
+- Pilot read. Main run started.
