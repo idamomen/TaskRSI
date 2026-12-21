@@ -1,0 +1,23 @@
+===== pilot, open: 215 tasks of 75 generators (215 open tasks of 75 generators) | responses per task: median 4, run ends per task: median 4,007, smallest 280 | readings: ['state48', 'field48']
+
+===== 1a. neighbors (open generators)
+  state48: own agreement of a generator (two halves), median +0.87 | nearest other generator, median +0.68 | connected 1.00 of 75 generators | not connected: []
+  field48: own agreement of a generator (two halves), median +0.49 | nearest other generator, median +0.20 | connected 0.33 of 75 generators | not connected: [np.str_('ab'), np.str_('acre'), np.str_('bf'), np.str_('binary_alternation'), np.str_('binary_matrix'), np.str_('caesar_cipher'), np.str_('coin_flip'), np.str_('count_bits'), np.str_('count_primes'), np.str_('countdown'), np.str_('cryptarithm'), np.str_('decimal_arithmetic')]
+  -> AGAINST: under field48 0.33 of the open generators are connected (at least 0.50 needed)
+
+===== 1b. finer patterns: the change from the easier to the harder setting (open generators with two settings)
+  state48: 71 generators | a generator's own change, first half against second half, median cosine +0.29 | rank correlation of the likeness of two changes with the nearness of the two generators +0.09 (p 0.0015) | mean likeness: nearest tenth of the pairs +0.12, farthest quarter +0.03
+  field48: 71 generators | a generator's own change, first half against second half, median cosine +0.07 | rank correlation of the likeness of two changes with the nearness of the two generators +0.02 (p 0.1459) | mean likeness: nearest tenth of the pairs +0.01, farthest quarter +0.00
+  -> AGAINST: under field48 rank correlation +0.02 (at least 0.20 needed), p 0.1459 (at most 0.01), farthest quarter +0.00 (at most 0.50)
+
+===== 2. text (pairs of open tasks of different generators)
+  state48: 22,796 pairs | similarity of one half against the other half +0.75 | text similarity against the similarity of one half +0.16 | ratio 0.21 | same category given text: +0.22; text given same category: +0.13
+  field48: 22,796 pairs | similarity of one half against the other half +0.63 | text similarity against the similarity of one half +0.16 | ratio 0.26 | same category given text: +0.24; text given same category: +0.13
+  -> holds: under field48 the text explains 0.26 of what one half explains of the other (below 0.90 needed)
+
+===== 3. choice of the reading on the open tasks (each open task predicted from the 5 nearest open tasks of other generators)
+  accuracy of the open tasks: mean 0.55, SD 0.40, at 0: 0.23, at 1: 0.32 | responses that hit the token limit: 0.20
+  error of the mean of the other open tasks 0.364 | of the 5 nearest by text 0.337 | from the task's own response lengths, which needs no states (for the record) 0.222
+  state48: error 0.191
+  field48: error 0.219
+  -> frozen for the sealed tasks: state48, 5 nearest open tasks

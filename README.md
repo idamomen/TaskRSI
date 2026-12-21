@@ -81,9 +81,13 @@ server/              launch scripts for the two GPU servers
 score.py             scores the responses
 pilot_report.py      pilot: speed, lengths, checks, and the design of the main run by the fixed rules
 pilot_states.py      pilot: stored 3-SAT states reproduced, the two servers, where the new tasks sit
+taskrsi/readings.py  per task: average state and linear field from the run ends; similarity of two tasks
+analysis.py          the three questions: open generators first (freezes the reading), then the sealed ones
 results/             logs and tables
 ```
 
 ## Status
 
 - Pilot read. Main run started.
+- The analysis (`analysis.py`, `taskrsi/readings.py`) was written and committed while the main run was generating, before any of its data existed. It was run once on the pilot's open tasks to test the code (`results/analysis_pilot_open.txt`). With 4 responses per task those numbers are not results.
+- One comparison was added for the record, outside the criteria: accuracy predicted from a task's own response lengths, which needs no states. If the map does not beat it, what the map says about accuracy may be no more than how long the model writes.
