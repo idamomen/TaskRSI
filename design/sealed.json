@@ -1,0 +1,51 @@
+{
+ "rule": "seed 20261221: two whole categories drawn among those with 5 to 8 generators, and 15% of the generators of the other categories",
+ "whole_categories": [
+  "graphs",
+  "logic"
+ ],
+ "single_generators": [
+  "arc_agi",
+  "base_conversion",
+  "basic_arithmetic",
+  "calendar_arithmetic",
+  "color_cube_rotation",
+  "game_of_life",
+  "mini_sudoku",
+  "number_sorting",
+  "power_function",
+  "products",
+  "rotate_matrix",
+  "rotten_oranges",
+  "sentence_reordering"
+ ],
+ "sealed": [
+  "aiw",
+  "arc_agi",
+  "base_conversion",
+  "basic_arithmetic",
+  "calendar_arithmetic",
+  "circuit_logic",
+  "color_cube_rotation",
+  "course_schedule",
+  "family_relationships",
+  "game_of_life",
+  "knights_knaves",
+  "largest_island",
+  "mini_sudoku",
+  "number_sorting",
+  "path_star",
+  "power_function",
+  "products",
+  "propositional_logic",
+  "quantum_lock",
+  "rotate_matrix",
+  "rotten_oranges",
+  "self_reference",
+  "sentence_reordering",
+  "shortest_path",
+  "syllogism",
+  "zebra_puzzles"
+ ],
+ "n_generators": 101
+}
