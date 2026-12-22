@@ -1,0 +1,21 @@
+===== main, sealed: 188 tasks of 101 generators (139 open tasks of 75 generators, 49 sealed tasks of 26 generators) | responses per task: median 48, run ends per task: median 54,931, smallest 14,629 | readings: ['state48', 'field48', 'state96', 'field96', 'klin48', 'koop300', 'koop4']
+
+===== 3. accuracy of the sealed tasks from where they land (reading frozen on the open tasks: state96; 5 nearest open tasks)
+  49 sealed tasks of 26 generators | their accuracy: mean 0.66, SD 0.35
+  all sealed tasks (49 tasks): error of the map 0.260, of the text 0.332, of the mean of the open tasks 0.339 | map minus text -0.072 [-0.155, +0.011] | map minus mean -0.079 [-0.174, +0.019] | text minus mean -0.007 [-0.093, +0.079]
+  the two whole categories (graphs, logic) (26 tasks): error of the map 0.331, of the text 0.354, of the mean of the open tasks 0.272 | map minus text -0.022 [-0.139, +0.101] | map minus mean +0.060 [-0.068, +0.192] | text minus mean +0.082 [-0.021, +0.180]
+  single generators (23 tasks): error of the map 0.179, of the text 0.307, of the mean of the open tasks 0.415 | map minus text -0.128 [-0.231, -0.027] | map minus mean -0.236 [-0.307, -0.134] | text minus mean -0.107 [-0.231, +0.016]
+  for the record, accuracy from the task's own response lengths (needs no states): error 0.227 | map minus lengths +0.033 [-0.052, +0.118]
+  -> AGAINST: map minus text -0.072 [-0.154, +0.009], map minus mean -0.079 [-0.175, +0.024] (both intervals must lie below 0)
+  the other readings on the sealed tasks (not the frozen one, for the record): state48 0.222 | field48 0.235 | field96 0.253 | klin48 0.251 | koop300 0.244 | koop4 0.296
+
+===== P. placing the sealed graph and logic tasks against the five stored benchmarks (48 CogEval coordinates)
+  koop300, sealed graphs tasks (12 tasks of 6 generators): similarity with cogeval +0.18, sat +0.07, tsp +0.13, aime +0.06, schema +0.03 | CogEval and TSP minus 3-SAT: +0.086 [+0.046, +0.126] | positive in 1.00 of the tasks
+  koop300, sealed logic tasks (14 tasks of 7 generators): similarity with cogeval +0.08, sat +0.08, tsp -0.01, aime +0.10, schema +0.09 | 3-SAT minus TSP: +0.090 [+0.062, +0.121] | positive in 1.00 of the tasks
+  klin48, sealed graphs tasks (12 tasks of 6 generators): similarity with cogeval +0.19, sat +0.07, tsp +0.17, aime +0.01, schema -0.03 | CogEval and TSP minus 3-SAT: +0.113 [+0.048, +0.187] | positive in 0.92 of the tasks
+  klin48, sealed logic tasks (14 tasks of 7 generators): similarity with cogeval +0.03, sat +0.07, tsp -0.09, aime +0.12, schema +0.17 | 3-SAT minus TSP: +0.160 [+0.110, +0.208] | positive in 1.00 of the tasks
+  field48, sealed graphs tasks (12 tasks of 6 generators): similarity with cogeval +0.21, sat +0.09, tsp +0.18, aime +0.03, schema -0.03 | CogEval and TSP minus 3-SAT: +0.105 [+0.034, +0.180] | positive in 0.83 of the tasks
+  field48, sealed logic tasks (14 tasks of 7 generators): similarity with cogeval +0.07, sat +0.07, tsp -0.10, aime +0.14, schema +0.18 | 3-SAT minus TSP: +0.175 [+0.120, +0.233] | positive in 1.00 of the tasks
+  state48, sealed graphs tasks (12 tasks of 6 generators): similarity with cogeval +0.35, sat +0.24, tsp +0.31, aime +0.05, schema +0.06 | CogEval and TSP minus 3-SAT: +0.087 [-0.005, +0.229] | positive in 0.67 of the tasks
+  state48, sealed logic tasks (14 tasks of 7 generators): similarity with cogeval +0.29, sat +0.09, tsp -0.26, aime +0.18, schema +0.37 | 3-SAT minus TSP: +0.358 [+0.285, +0.425] | positive in 1.00 of the tasks
+  -> holds under koop300: graphs yes, logic yes (against only if neither interval lies above 0)

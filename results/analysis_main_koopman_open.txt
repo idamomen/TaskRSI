@@ -1,0 +1,43 @@
+===== main, open: 139 tasks of 75 generators (139 open tasks of 75 generators) | responses per task: median 48, run ends per task: median 57,312, smallest 15,554 | readings: ['state48', 'field48', 'state96', 'field96', 'klin48', 'koop300', 'koop4']
+
+===== 1a. neighbors (open generators)
+  state48: own agreement of a generator (two halves), median +0.99 | nearest other generator, median +0.73 | connected 0.96 of 75 generators | not connected: [np.str_('countdown'), np.str_('graph_color'), np.str_('number_sequence')]
+  field48: own agreement of a generator (two halves), median +0.94 | nearest other generator, median +0.35 | connected 0.19 of 75 generators | not connected: [np.str_('ab'), np.str_('acre'), np.str_('advanced_geometry'), np.str_('bf'), np.str_('binary_alternation'), np.str_('binary_matrix'), np.str_('bitwise_arithmetic'), np.str_('caesar_cipher'), np.str_('chain_sum'), np.str_('codeio'), np.str_('coin_flip'), np.str_('complex_arithmetic')]
+  state96: own agreement of a generator (two halves), median +0.99 | nearest other generator, median +0.72 | connected 0.95 of 75 generators | not connected: [np.str_('countdown'), np.str_('needle_haystack'), np.str_('number_sequence'), np.str_('palindrome_partitioning')]
+  field96: own agreement of a generator (two halves), median +0.91 | nearest other generator, median +0.30 | connected 0.11 of 75 generators | not connected: [np.str_('ab'), np.str_('acre'), np.str_('advanced_geometry'), np.str_('bf'), np.str_('binary_alternation'), np.str_('binary_matrix'), np.str_('bitwise_arithmetic'), np.str_('caesar_cipher'), np.str_('chain_sum'), np.str_('codeio'), np.str_('coin_flip'), np.str_('complex_arithmetic')]
+  klin48: own agreement of a generator (two halves), median +0.94 | nearest other generator, median +0.36 | connected 0.21 of 75 generators | not connected: [np.str_('ab'), np.str_('acre'), np.str_('advanced_geometry'), np.str_('bf'), np.str_('binary_alternation'), np.str_('binary_matrix'), np.str_('bitwise_arithmetic'), np.str_('caesar_cipher'), np.str_('codeio'), np.str_('coin_flip'), np.str_('complex_arithmetic'), np.str_('count_bits')]
+  koop300: own agreement of a generator (two halves), median +0.83 | nearest other generator, median +0.21 | connected 0.05 of 75 generators | not connected: [np.str_('ab'), np.str_('acre'), np.str_('advanced_geometry'), np.str_('bf'), np.str_('binary_alternation'), np.str_('binary_matrix'), np.str_('bitwise_arithmetic'), np.str_('caesar_cipher'), np.str_('chain_sum'), np.str_('codeio'), np.str_('coin_flip'), np.str_('complex_arithmetic')]
+  koop4: own agreement of a generator (two halves), median +0.97 | nearest other generator, median +0.81 | connected 1.00 of 75 generators | not connected: []
+  -> AGAINST: under koop300 0.05 of the open generators are connected (at least 0.50 needed)
+
+===== 1b. finer patterns: the change from the easier to the harder setting (open generators with two settings)
+  state48: 64 generators | a generator's own change, first half against second half, median cosine +0.95 | rank correlation of the likeness of two changes with the nearness of the two generators +0.10 (p 0.0010) | mean likeness: nearest tenth of the pairs +0.27, farthest quarter +0.13
+  field48: 64 generators | a generator's own change, first half against second half, median cosine +0.72 | rank correlation of the likeness of two changes with the nearness of the two generators +0.14 (p 0.0005) | mean likeness: nearest tenth of the pairs +0.04, farthest quarter +0.01
+  state96: 64 generators | a generator's own change, first half against second half, median cosine +0.93 | rank correlation of the likeness of two changes with the nearness of the two generators +0.10 (p 0.0015) | mean likeness: nearest tenth of the pairs +0.26, farthest quarter +0.11
+  field96: 64 generators | a generator's own change, first half against second half, median cosine +0.66 | rank correlation of the likeness of two changes with the nearness of the two generators +0.11 (p 0.0010) | mean likeness: nearest tenth of the pairs +0.04, farthest quarter +0.01
+  klin48: 64 generators | a generator's own change, first half against second half, median cosine +0.73 | rank correlation of the likeness of two changes with the nearness of the two generators +0.12 (p 0.0005) | mean likeness: nearest tenth of the pairs +0.05, farthest quarter +0.02
+  koop300: 64 generators | a generator's own change, first half against second half, median cosine +0.54 | rank correlation of the likeness of two changes with the nearness of the two generators +0.14 (p 0.0005) | mean likeness: nearest tenth of the pairs +0.02, farthest quarter +0.01
+  koop4: 64 generators | a generator's own change, first half against second half, median cosine +0.85 | rank correlation of the likeness of two changes with the nearness of the two generators +0.04 (p 0.0275) | mean likeness: nearest tenth of the pairs +0.08, farthest quarter +0.06
+  -> AGAINST: under koop300 rank correlation +0.14 (at least 0.20 needed), p 0.0005 (at most 0.01), farthest quarter +0.01 (at most 0.50)
+
+===== 2. text (pairs of open tasks of different generators)
+  state48: 9,527 pairs | similarity of one half against the other half +0.98 | text similarity against the similarity of one half +0.20 | ratio 0.20 | same category given text: +0.23; text given same category: +0.17
+  field48: 9,527 pairs | similarity of one half against the other half +0.96 | text similarity against the similarity of one half +0.20 | ratio 0.21 | same category given text: +0.27; text given same category: +0.16
+  state96: 9,527 pairs | similarity of one half against the other half +0.99 | text similarity against the similarity of one half +0.23 | ratio 0.23 | same category given text: +0.27; text given same category: +0.19
+  field96: 9,527 pairs | similarity of one half against the other half +0.97 | text similarity against the similarity of one half +0.23 | ratio 0.24 | same category given text: +0.29; text given same category: +0.20
+  klin48: 9,527 pairs | similarity of one half against the other half +0.97 | text similarity against the similarity of one half +0.21 | ratio 0.22 | same category given text: +0.28; text given same category: +0.17
+  koop300: 9,527 pairs | similarity of one half against the other half +0.98 | text similarity against the similarity of one half +0.25 | ratio 0.26 | same category given text: +0.28; text given same category: +0.22
+  koop4: 9,527 pairs | similarity of one half against the other half +0.91 | text similarity against the similarity of one half +0.07 | ratio 0.07 | same category given text: +0.11; text given same category: +0.05
+  -> holds: under koop300 the text explains 0.26 of what one half explains of the other (below 0.90 needed)
+
+===== 3. choice of the reading on the open tasks (each open task predicted from the 5 nearest open tasks of other generators)
+  accuracy of the open tasks: mean 0.59, SD 0.36, at 0: 0.09, at 1: 0.09 | responses that hit the token limit: 0.15
+  error of the mean of the other open tasks 0.324 | of the 5 nearest by text 0.306 | from the task's own response lengths, which needs no states (for the record) 0.201
+  state48: error 0.201
+  field48: error 0.216
+  state96: error 0.199
+  field96: error 0.216
+  klin48: error 0.218
+  koop300: error 0.205
+  koop4: error 0.285
+  -> frozen for the sealed tasks: state96, 5 nearest open tasks

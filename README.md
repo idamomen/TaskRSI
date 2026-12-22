@@ -72,34 +72,70 @@ If question 1 or 2 fails, the map idea stops here. If question 3 fails, the map 
 
 ## Results of the main run (B1)
 
-15,522 responses, every problem answered once, 36.2 million generated tokens, 8% of the responses at the token limit (29% in the long part). 188 tasks of 101 generators: 139 open tasks (75 generators) and 49 sealed tasks (26 generators). Median per task: 48 responses, 57,000 run ends. The analysis and its thresholds were committed before the data existed, and the reading for question 3 was frozen in commit `156c74f` before the sealed tasks were scored.
+15,522 responses, every problem answered once, 36.2 million generated tokens, 8% of the responses at the token limit (29% in the long part). 188 tasks of 101 generators: 139 open tasks (75 generators) and 49 sealed tasks (26 generators). Median per task: 48 responses, 57,000 run ends.
 
-| Question | Reading | Number | Needed | Verdict |
-|---|---|---|---|---|
-| 1a. A generator has a neighbor at least half as similar as its own two halves | linear field | 19% of the open generators (own halves 0.94, nearest other 0.35) | at least 50% | against |
-| | average state | 96% (own halves 0.99, nearest other 0.73) | | for the record |
-| 1b. The change from the easier to the harder setting is more alike for nearer generators | linear field | rank correlation +0.14 (p 0.0005); the changes of two generators are almost unrelated (cosine +0.04 for the nearest tenth of pairs) | at least +0.20 | against |
-| | average state | +0.10 (p 0.001) | | for the record |
-| 1c. Sealed graph tasks are nearer to CogEval and TSP than to 3-SAT | linear field | +0.105 [+0.033, +0.180], 83% of the tasks | above 0 | holds |
-| 1c. Sealed logic tasks are nearer to 3-SAT than to TSP | linear field | +0.175 [+0.120, +0.230], all tasks. Their nearest benchmark is SchemaBench, not 3-SAT | above 0 | holds |
-| 2. The map is more than the prompt text | linear field | text explains 0.21 of what one half of the data explains of the other | below 0.90 | holds |
-| 3. The place of a sealed task predicts its accuracy | average state, 96 coordinates (frozen) | error: map 0.260, text 0.332, mean of the open tasks 0.339; map minus text -0.072 [-0.155, +0.011]; map minus mean -0.079 [-0.174, +0.019] | both intervals below 0 | against |
+### Two errors in how the run was analyzed first
 
-What question 3 looks like inside:
+The criteria above were written by the assistant, not by the project lead, and two of them were wrong for what the project is after.
 
-- **Sealed generators whose category has open generators (23 tasks):** map 0.179, text 0.307, mean 0.415. The map is better than both (map minus text -0.128 [-0.231, -0.027]).
-- **The two whole sealed categories, graphs and logic (26 tasks):** map 0.331, text 0.354, mean 0.272. The place of a task says nothing about its accuracy when no relative of it is in the map.
-- **Response length alone does as well.** Accuracy predicted from a task's own share of responses at the token limit and its mean length: error 0.227 on the sealed tasks (map minus lengths +0.033 [-0.052, +0.118]) and 0.201 on the open tasks (map 0.199).
+- **The main description was the linear field.** The nonlinear Koopman operator is the description that tells tasks apart most, and it should have been the main one. It was added afterwards (`taskrsi/koopman.py`), with the definition of the companion project's dictionary, checked to reproduce its stored operators (cosine 1.000000 on three stored tasks).
+- **A cutoff was put on a gradient.** "A generator has a neighbor at least half as similar as its own two halves" turned a graded similarity into yes or no, and the result was reported as a failure. That statement is withdrawn. The similarity of tasks has a gradient under every description (table below).
 
-By the rules fixed in advance:
+Every description here also pools all run ends of a response. Similarity taken separately for what the reasoning is doing (reiterating the prompt, computing forward, rechecking, predicting an outcome, evaluating an outcome, preparing the next computation, preparing the response) is the next step, not yet done.
 
-- Question 2 holds: the map is not a map of the text, and it is reliable (two halves of the data agree at 0.96 to 0.99).
-- Question 1 fails on two of its three parts under the linear field. With what all tasks share removed, the field of a generator is its own: no other generator comes close, and how it changes with difficulty is its own too. Under the average state almost every generator has close neighbors.
-- Question 3 fails. Where a task lands predicts its accuracy only when relatives of the task are already in the map, and no better than how long the model writes.
+### How well each description tells tasks apart (139 open tasks; similarity between two separate halves of the responses)
 
-What this run does not test: similarity taken separately for the components of the reasoning (reiterating the prompt, computing, rechecking, preparing the response and so on). Every reading here pools all run ends of a response. It also does not use the Koopman operators of the companion project, which separate tasks more than the linear field.
+| Description | Same task | Same generator, other difficulty | Other generator, same Reasoning Gym category | Other category | First half matched to its own task | Stands out |
+|---|---|---|---|---|---|---|
+| Nonlinear Koopman operator (300 coordinates) | +0.81 | +0.59 | +0.03 | -0.02 | 0.96 | 9.4 |
+| Linear Koopman operator | +0.93 | +0.73 | +0.06 | -0.03 | 0.96 | 4.8 |
+| Linear field | +0.93 | +0.72 | +0.05 | -0.03 | 0.96 | 5.0 |
+| Nonlinear Koopman operator, 4 shared coordinates | +0.95 | +0.69 | +0.09 | -0.03 | 0.86 | 0.3 |
+| Average state | +0.98 | +0.78 | +0.16 | -0.05 | 0.94 | 0.8 |
 
-Logs: `results/analysis_main_open.txt`, `results/analysis_main_sealed.txt`, `results/check_complete.txt`. Scores: `results/main_scored.csv`. Run ends (96 coordinates, layer 16) are in `runs/runends/` on the laptop and the states of all three layers in `~/TaskRSI/runs/main_*_field96_qwen/states/` on the two servers.
+"Stands out": the same-task similarity minus the largest similarity with a task of another generator, in units of the spread of the similarities with tasks of other generators (median over tasks). Maps are compared with the relaxation and the mean over tasks removed. `compare_descriptions.py`, `results/compare_descriptions.txt`.
+
+- The nonlinear Koopman operator tells tasks apart most, about twice as much as the linear descriptions. The linear Koopman operator and the linear field are equal here.
+- Under every description: the same task, then the same generator at its other difficulty, then other generators of the same category, then the rest.
+
+### The map and the prompt text
+
+The similarity of the prompt texts explains 0.21 to 0.26 of what one half of the data explains of the other (0.26 for the nonlinear Koopman operator). The map is reliable (two halves agree at 0.96 to 0.98) and it is not a map of the text.
+
+### Placing the sealed graph and logic tasks against the five stored benchmarks
+
+Stated before the sealed tasks were opened: graph tasks nearer to CogEval and TSP than to 3-SAT; logic tasks nearer to 3-SAT than to TSP.
+
+| Description | Graph tasks: CogEval and TSP minus 3-SAT | Logic tasks: 3-SAT minus TSP |
+|---|---|---|
+| Nonlinear Koopman operator | +0.086 [+0.046, +0.126], all 12 tasks | +0.090 [+0.062, +0.121], all 14 tasks |
+| Linear Koopman operator | +0.113 [+0.048, +0.187], 92% of the tasks | +0.160 [+0.110, +0.208], all tasks |
+| Linear field | +0.105 [+0.034, +0.180], 83% | +0.175 [+0.120, +0.233], all tasks |
+
+Both hold. For the logic tasks 3-SAT is not the nearest benchmark: AIME and SchemaBench are as near or nearer.
+
+### Accuracy of a sealed task from where it lands (pooled similarity)
+
+Each sealed task's accuracy is predicted from the 5 nearest open tasks. Error is the absolute difference; 49 sealed tasks of 26 generators.
+
+| Prediction from | Error |
+|---|---|
+| Mean of the open tasks | 0.339 |
+| 5 nearest by prompt text | 0.332 |
+| 5 nearest by the average state, 96 coordinates (the reading frozen in commit `156c74f` before unsealing) | 0.260 |
+| 5 nearest by the nonlinear Koopman operator (added afterwards) | 0.244 |
+| 5 nearest by the linear field | 0.235 |
+| The task's own response lengths, no states | 0.227 |
+| 5 nearest by the average state, 48 coordinates | 0.222 |
+
+- The frozen reading against the text: -0.072 [-0.155, +0.011]. Against the mean: -0.079 [-0.174, +0.019]. Both intervals include 0.
+- Sealed generators whose category has open generators (23 tasks): map 0.179, text 0.307, mean 0.415 (map minus text -0.128 [-0.231, -0.027]).
+- The two whole sealed categories, graphs and logic (26 tasks): map 0.331, text 0.354, mean 0.272. With no relative of a task in the map, its place says nothing about its accuracy.
+- How long the model writes predicts accuracy as well as any pooled similarity does.
+
+So pooled over a whole response, no description says whether a new part of the task space will be solved. Which similarity goes with success and which with failure has to be asked per component of the reasoning.
+
+Logs: `results/analysis_main_open.txt`, `results/analysis_main_sealed.txt` (as fixed), `results/analysis_main_koopman_open.txt`, `results/analysis_main_koopman_sealed.txt` (Koopman operators added afterwards), `results/check_complete.txt`. Scores: `results/main_scored.csv`. Run ends (96 coordinates, layer 16) are in `runs/runends/` on the laptop and the states of all three layers in `~/TaskRSI/runs/main_*_field96_qwen/states/` on the two servers.
 
 ## Layout
 

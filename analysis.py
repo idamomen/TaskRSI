@@ -38,7 +38,14 @@ def say(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); LOG.append(s); open(HERE / "results" / f"analysis_{part}{TAG}_{mode}.txt", "w").write("\n".join(LOG) + "\n")
 # ---------------- data
 R = RD.load_runends(PATTERN, unseal=UNSEAL); mu, sd = RD.scaling(R); tasks, V, N = RD.task_readings(R, mu, sd); gen = np.array([t[0] for t in tasks]); T = len(tasks)
-sealed = np.array([g in RD.SEALED for g in gen]); opn = ~sealed; READ = [r for r in RD.READINGS if np.isfinite(V[r]["all"]).all()]
+MAIN = os.environ.get("TASKRSI_MAIN", "field48")          # the reading the verdict lines use. The run was fixed on field48; koop300 (the nonlinear Koopman operator) was set as the main reading afterwards
+if os.environ.get("TASKRSI_KOOPMAN"):                     # the Koopman operators of the companion project's dictionary, fitted on the same run ends (taskrsi/koopman.py)
+    from taskrsi import koopman as KP
+    cache = HERE / "results" / f"koopman_readings_{part}_{mode}.npz"
+    if cache.exists(): z = np.load(cache); KV = {nm: {p_: z[f"{nm}_{p_}"] for p_ in ("all", "h0", "h1")} for nm in KP.NAMES}
+    else: KV = KP.task_readings(R, tasks); np.savez(cache, **{f"{nm}_{p_}": KV[nm][p_] for nm in KP.NAMES for p_ in ("all", "h0", "h1")})
+    V.update(KV)
+sealed = np.array([g in RD.SEALED for g in gen]); opn = ~sealed; READ = [r for r in V if np.isfinite(V[r]["all"]).all()]
 S = pd.read_csv(HERE / "results" / f"{part}_scored.csv"); S = S[S.set == "rg"]; acc_of = S.groupby(["generator", "setting"]).correct.apply(lambda x: pd.to_numeric(x, errors="coerce").mean())
 cap_of = S.groupby(["generator", "setting"]).hit_cap.mean(); acc = np.array([acc_of.get(t, np.nan) for t in tasks]); cat_of = S.groupby("generator").category.first(); cat = np.array([cat_of.get(g, "") for g in gen])
 docs = {}
@@ -80,7 +87,7 @@ if mode == "open":
         nn = np.array([np.max(X01[r][i, OPEN[other[i, OPEN]]]) for i in OPEN]); sf = SELF[r][OPEN]; g = gen[OPEN]; ug = sorted(set(g)); gs = np.array([sf[g == u].mean() for u in ug]); gn = np.array([nn[g == u].mean() for u in ug]); con = gn >= .5 * gs
         RES[f"1a_{r}"] = dict(connected=float(con.mean()), own=float(np.median(gs)), nearest=float(np.median(gn)))
         say(f"  {r}: own agreement of a generator (two halves), median {np.median(gs):+.2f} | nearest other generator, median {np.median(gn):+.2f} | connected {con.mean():.2f} of {len(ug)} generators | not connected: {[u for u, c in zip(ug, con) if not c][:12]}")
-    say(f"  -> {'holds' if RES['1a_field48']['connected'] >= .5 else 'AGAINST'}: under field48 {RES['1a_field48']['connected']:.2f} of the open generators are connected (at least 0.50 needed)")
+    say(f"  -> {'holds' if RES['1a_' + MAIN]['connected'] >= .5 else 'AGAINST'}: under {MAIN} {RES['1a_' + MAIN]['connected']:.2f} of the open generators are connected (at least 0.50 needed)")
     say("\n===== 1b. finer patterns: the change from the easier to the harder setting (open generators with two settings)")
     two = [u for u in sorted(set(gen[OPEN])) if (gen[OPEN] == u).sum() >= 2]
     for r in READ:
@@ -96,14 +103,14 @@ if mode == "open":
         RES[f"1b_{r}"] = dict(rho=float(rho), p=float(pv), far=float(far), near=float(near), own=float(np.median(np.diag(d0 @ d1.T))))
         say(f"  {r}: {len(two)} generators | a generator's own change, first half against second half, median cosine {np.median(np.diag(d0 @ d1.T)):+.2f} | rank correlation of the likeness of two changes with the nearness of the two generators {rho:+.2f} (p {pv:.4f}) | "
             f"mean likeness: nearest tenth of the pairs {near:+.2f}, farthest quarter {far:+.2f}")
-    q = RES["1b_field48"]; say(f"  -> {'holds' if q['rho'] >= .2 and q['p'] <= .01 and q['far'] <= .5 else 'AGAINST'}: under field48 rank correlation {q['rho']:+.2f} (at least 0.20 needed), p {q['p']:.4f} (at most 0.01), farthest quarter {q['far']:+.2f} (at most 0.50)")
+    q = RES["1b_" + MAIN]; say(f"  -> {'holds' if q['rho'] >= .2 and q['p'] <= .01 and q['far'] <= .5 else 'AGAINST'}: under {MAIN} rank correlation {q['rho']:+.2f} (at least 0.20 needed), p {q['p']:.4f} (at most 0.01), farthest quarter {q['far']:+.2f} (at most 0.50)")
     say("\n===== 2. text (pairs of open tasks of different generators)"); pr = (other & opn[:, None] & opn[None, :])[iu]; tx = TEXT[iu][pr]; same = (cat[:, None] == cat[None, :])[iu][pr].astype(float)
     def partial(y, x, z): ry, rx, rz = rankdata(y), rankdata(x), rankdata(z); res = lambda a, b: a - np.polyval(np.polyfit(b, a, 1), b); return float(np.corrcoef(res(ry, rz), res(rx, rz))[0, 1])
     for r in READ:
         s0 = RD.sim(V[r]["h0"], V[r]["h0"], cen[r]["h0"])[iu][pr]; s1 = RD.sim(V[r]["h1"], V[r]["h1"], cen[r]["h1"])[iu][pr]; sa = SIM[r][iu][pr]; rel = spearmanr(s0, s1)[0]; rt = (spearmanr(tx, s0)[0] + spearmanr(tx, s1)[0]) / 2
         RES[f"2_{r}"] = dict(rel=float(rel), text=float(rt), ratio=float(rt / rel)); say(f"  {r}: {int(pr.sum()):,} pairs | similarity of one half against the other half {rel:+.2f} | text similarity against the similarity of one half {rt:+.2f} | ratio {rt / rel:.2f} | "
             f"same category given text: {partial(sa, same, tx):+.2f}; text given same category: {partial(sa, tx, same):+.2f}")
-    q = RES["2_field48"]; say(f"  -> {'holds' if q['ratio'] < .9 else 'AGAINST'}: under field48 the text explains {q['ratio']:.2f} of what one half explains of the other (below 0.90 needed)")
+    q = RES["2_" + MAIN]; say(f"  -> {'holds' if q['ratio'] < .9 else 'AGAINST'}: under {MAIN} the text explains {q['ratio']:.2f} of what one half explains of the other (below 0.90 needed)")
     say(f"\n===== 3. choice of the reading on the open tasks (each open task predicted from the {K} nearest open tasks of other generators)"); ok = OPEN[np.isfinite(acc[OPEN])]; base = np.array([acc[[j for j in ok if gen[j] != gen[i]]].mean() for i in ok]); eb = np.abs(base - acc[ok]); et = np.abs(predict(TEXT, ok, ok) - acc[ok])
     say(f"  accuracy of the open tasks: mean {acc[ok].mean():.2f}, SD {acc[ok].std():.2f}, at 0: {np.mean(acc[ok] == 0):.2f}, at 1: {np.mean(acc[ok] == 1):.2f} | responses that hit the token limit: {np.mean([cap_of.get(tasks[i], np.nan) for i in ok]):.2f}")
     el = np.abs(predict_len(ok, ok) - acc[ok]); say(f"  error of the mean of the other open tasks {eb.mean():.3f} | of the {K} nearest by text {et.mean():.3f} | from the task's own response lengths, which needs no states (for the record) {el.mean():.3f}"); E = {}
@@ -111,7 +118,7 @@ if mode == "open":
     best = min(E, key=E.get); RES.update(frozen_reading=best, open_errors=E, open_error_text=float(et.mean()), open_error_mean=float(eb.mean())); say(f"  -> frozen for the sealed tasks: {best}, {K} nearest open tasks")
     json.dump(RES, open(HERE / "design" / f"frozen_{part}{TAG}.json", "w"), indent=1)
 else:
-    FZ = json.load(open(HERE / "design" / f"frozen_{part}.json")); r = FZ["frozen_reading"]; SL = np.flatnonzero(sealed & np.isfinite(acc)); assert len(SL), "score the sealed generators first: python score.py <part> --unseal"
+    FZ = json.load(open(HERE / "design" / f"frozen_{part}{TAG}.json")); r = FZ["frozen_reading"]; SL = np.flatnonzero(sealed & np.isfinite(acc)); assert len(SL), "score the sealed generators first: python score.py <part> --unseal"
     say(f"\n===== 3. accuracy of the sealed tasks from where they land (reading frozen on the open tasks: {r}; {K} nearest open tasks)"); ok = OPEN[np.isfinite(acc[OPEN])]
     em = np.abs(predict(SIM[r], SL, ok) - acc[SL]); et = np.abs(predict(TEXT, SL, ok) - acc[SL]); eb = np.abs(acc[ok].mean() - acc[SL]); g = gen[SL]
     say(f"  {len(SL)} sealed tasks of {len(set(g))} generators | their accuracy: mean {acc[SL].mean():.2f}, SD {acc[SL].std():.2f}")
@@ -126,10 +133,11 @@ else:
     for b_ in ("cogeval", "sat", "tsp", "aime", "schema"):
         z = np.load(RD.DATA / "runends" / f"{b_}_qwen.npz", allow_pickle=True); Zb = (z["Z"].astype(np.float64) - mu[:48]) / sd[:48]; tr = z["trial"]; bb = np.flatnonzero(np.r_[True, tr[1:] != tr[:-1], True])
         B[b_] = dict(state48=Zb.mean(0), field48=fit(add([stats(Zb[x:y][:-1], Zb[x:y][1:] - Zb[x:y][:-1]) for x, y in zip(bb[:-1], bb[1:]) if y - x > 2]))["AG"].ravel())
-    for q in ("field48", "state48"):
+        if "koop300" in V: kb = KP.benchmark_reading(z["Z"], tr); B[b_].update({nm: kb[nm]["all"] for nm in KP.NAMES})
+    for q in [x for x in ("koop300", "klin48", "field48", "state48") if x in V]:
         sb = {b_: RD.sim(V[q]["all"], B[b_][q][None], cen[q]["all"])[:, 0] for b_ in B}
         for c_, test, lab in (("graphs", lambda i: (sb["cogeval"][i] + sb["tsp"][i]) / 2 - sb["sat"][i], "CogEval and TSP minus 3-SAT"), ("logic", lambda i: sb["sat"][i] - sb["tsp"][i], "3-SAT minus TSP")):
             m = np.flatnonzero(sealed & (cat == c_)); d = np.array([test(i) for i in m]); a = boot(d, gen[m]); RES[f"P_{q}_{c_}"] = a
             say(f"  {q}, sealed {c_} tasks ({len(m)} tasks of {len(set(gen[m]))} generators): similarity with " + ", ".join(f"{b_} {sb[b_][m].mean():+.2f}" for b_ in B) + f" | {lab}: {a[0]:+.3f} [{a[1]:+.3f}, {a[2]:+.3f}] | positive in {np.mean(d > 0):.2f} of the tasks")
-    hold = [RES[f"P_field48_{c_}"][1] > 0 for c_ in ("graphs", "logic")]; say(f"  -> {'holds' if any(hold) else 'AGAINST'} under field48: graphs {'yes' if hold[0] else 'no'}, logic {'yes' if hold[1] else 'no'} (against only if neither interval lies above 0)")
-    json.dump(RES, open(HERE / "results" / f"analysis_{part}_sealed.json", "w"), indent=1, default=float)
+    hold = [RES[f"P_{MAIN}_{c_}"][1] > 0 for c_ in ("graphs", "logic")]; say(f"  -> {'holds' if any(hold) else 'AGAINST'} under {MAIN}: graphs {'yes' if hold[0] else 'no'}, logic {'yes' if hold[1] else 'no'} (against only if neither interval lies above 0)")
+    json.dump(RES, open(HERE / "results" / f"analysis_{part}{TAG}_sealed.json", "w"), indent=1, default=float)
