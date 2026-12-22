@@ -137,6 +137,62 @@ So pooled over a whole response, no description says whether a new part of the t
 
 Logs: `results/analysis_main_open.txt`, `results/analysis_main_sealed.txt` (as fixed), `results/analysis_main_koopman_open.txt`, `results/analysis_main_koopman_sealed.txt` (Koopman operators added afterwards), `results/check_complete.txt`. Scores: `results/main_scored.csv`. Run ends (96 coordinates, layer 16) are in `runs/runends/` on the laptop and the states of all three layers in `~/TaskRSI/runs/main_*_field96_qwen/states/` on the two servers.
 
+## Per item of the reasoning (B2)
+
+The reasoning does several things, and tasks can be alike in one and not in another. The list, in the project lead's words: remembering / reiterating the prompt; computing something forward; recomputing / rechecking something; predicting the outcome of some computation; evaluating the outcome of some computation (comparing predictions and choosing); preparing next computation; preparing the response (like motor output).
+
+### Marking
+
+One response per task (188 responses, 44,103 sentences) was marked sentence by sentence with one of the seven items or "none of these" (`marking/INSTRUCTIONS.md`, `marking/marks_first.json`). 40 responses were marked a second time independently (`marking/marks_second.json`).
+
+- Share of the sentences: rechecking 25%, computing forward 22%, preparing next computation 17%, reiterating the prompt 17%, evaluating the outcome 11%, predicting the outcome 4%, preparing the response 2%, none 1%.
+- Two independent markings give the same mark on 88% of 10,632 sentences (Cohen's kappa 0.85). Computing forward and rechecking are confused most.
+
+### Reading the item from the state
+
+A reader sees the state at a run end and at the run ends before and after it (96 coordinates each, layer 16), with no text and no position. It is fitted on four fifths of the generators and tested on the fifth (`item_reader.py`).
+
+- Read right: 62% of the run ends, against 24% for always saying the most frequent item. Per item: preparing next computation 71%, rechecking 63%, reiterating the prompt 62%, evaluating the outcome 57%, computing forward 55%, predicting the outcome 54%, preparing the response 51%.
+- The reader, fitted on all marked responses, gives an item to every run end of the main run (`runs/runends/items_*.npy`, `results/item_shares.csv`).
+
+### Similarity per item (`per_item.py`, `per_item_fair.py`)
+
+For every task and item the nonlinear Koopman operator is fitted on the steps that start at a run end of that item (at least 3,000 steps needed).
+
+| Item | Tasks with enough steps | Two halves of a task agree | Stands out |
+|---|---|---|---|
+| Reiterating the prompt | 138 | 0.57 | 24.2 |
+| Computing forward | 176 | 0.51 | 14.6 |
+| Rechecking | 173 | 0.53 | 11.1 |
+| Predicting the outcome | 42 | 0.37 | 13.7 |
+| Evaluating the outcome | 135 | 0.36 | 8.6 |
+| Preparing next computation | 179 | 0.55 | 13.2 |
+| Preparing the response | 22 | 0.32 | 17.2 |
+
+- Tasks are told apart under every item, most under reiterating the prompt and least under evaluating the outcome.
+- The items are different notions of similarity, but fewer than seven. Computing forward, rechecking and preparing next computation rank pairs of tasks almost alike (rank correlation 0.73 to 0.88). The others agree with them and with each other at 0.3 to 0.6.
+
+Which similarity goes with success, on the 100 tasks that have enough steps of the five common items (accuracy predicted from the 5 most similar tasks of other generators):
+
+| Similar in | Error | Rank correlation with the accuracy | Beside response length (partial rank correlation, p) |
+|---|---|---|---|
+| Evaluating the outcome | 0.256 | +0.51 | +0.19 (0.05) |
+| Preparing next computation | 0.267 | +0.49 | +0.14 (0.16) |
+| Computing forward | 0.277 | +0.47 | +0.23 (0.02) |
+| Rechecking | 0.283 | +0.38 | +0.07 (0.49) |
+| Reiterating the prompt | 0.300 | +0.39 | +0.10 (0.34) |
+| All run ends pooled | 0.277 | +0.45 | +0.17 (0.10) |
+| Mean of the other tasks | 0.332 | | |
+| The task's own response lengths | 0.202 | +0.74 | |
+
+- Similarity in computing forward and in evaluating the outcome goes with success a little beyond what response length says. Similarity in reiterating the prompt and in rechecking does not. The evidence is weak (100 tasks, p not corrected for five tests).
+- The five together do not beat one of them, and adding them to response length does not help (+0.010 [-0.003, +0.024]).
+- For the two categories sealed as wholes (graphs, logic; 26 tasks), no item's similarity predicts the accuracy better than the mean of the open tasks.
+
+Limits: the operator of one item is fitted on a seventh of the data and is noisier than the pooled one (two halves agree at 0.36 to 0.57, against 0.81 pooled); the item of a run end comes from a reader that is right 62% of the time; predicting the outcome and preparing the response have enough steps in few tasks.
+
+Logs: `results/marking_report.txt`, `results/item_reader.txt`, `results/per_item.txt`, `results/per_item_fair.txt`.
+
 ## Layout
 
 ```
@@ -155,4 +211,5 @@ results/             logs and tables
 
 ## Status
 
-- B1 is complete: pilot, main run and the analysis fixed in advance.
+- B1 is complete: pilot, main run and the analysis fixed in advance, then corrected (nonlinear Koopman operator as the main description).
+- B2: the reasoning marked with the seven items, the reader of the items from the state, similarity per item against success and failure.

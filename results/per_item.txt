@@ -1,0 +1,56 @@
+===== per item: 188 tasks | an operator of an item needs at least 3,000 steps of that item in the task
+
+===== A. data per item
+  reiterating the prompt     tasks with enough steps 138 of 188 | steps per task, median  7,457 | two halves of a task agree: nonlinear Koopman +0.57, linear Koopman +0.88
+  computing forward          tasks with enough steps 176 of 188 | steps per task, median  9,281 | two halves of a task agree: nonlinear Koopman +0.51, linear Koopman +0.85
+  rechecking                 tasks with enough steps 173 of 188 | steps per task, median 14,808 | two halves of a task agree: nonlinear Koopman +0.53, linear Koopman +0.84
+  predicting the outcome     tasks with enough steps  42 of 188 | steps per task, median    606 | two halves of a task agree: nonlinear Koopman +0.37, linear Koopman +0.75
+  evaluating the outcome     tasks with enough steps 135 of 188 | steps per task, median  5,135 | two halves of a task agree: nonlinear Koopman +0.36, linear Koopman +0.74
+  preparing next computation tasks with enough steps 179 of 188 | steps per task, median  9,094 | two halves of a task agree: nonlinear Koopman +0.55, linear Koopman +0.86
+  preparing the response     tasks with enough steps  22 of 188 | steps per task, median    856 | two halves of a task agree: nonlinear Koopman +0.32, linear Koopman +0.77
+
+===== B. gradient of similarity per item (nonlinear Koopman operator, across halves)
+  item                       same task same gen. same cat. other cat. stands out | linear Koopman: same task, same gen., same cat., other cat., stands out
+  reiterating the prompt         +0.57     +0.42     +0.01      -0.01       24.2 | +0.87, +0.71, +0.02, -0.02, 9.7
+  computing forward              +0.52     +0.37     +0.02      -0.01       14.6 | +0.83, +0.66, +0.05, -0.02, 6.7
+  rechecking                     +0.52     +0.39     +0.02      -0.01       11.1 | +0.82, +0.66, +0.04, -0.02, 6.1
+  predicting the outcome         +0.38     +0.40     +0.01      -0.02       13.7 | +0.74, +0.72, +0.04, -0.04, 7.2
+  evaluating the outcome         +0.38     +0.30     +0.01      -0.01        8.6 | +0.73, +0.60, +0.02, -0.01, 4.6
+  preparing next computation     +0.54     +0.38     +0.02      -0.01       13.2 | +0.84, +0.64, +0.04, -0.02, 6.1
+  preparing the response         +0.32     +0.13     -0.02      -0.02       17.2 | +0.75, +0.36, -0.04, -0.04, 9.1
+
+===== C. are the items different notions of similarity? rank correlation between the similarity under two items (pairs of tasks of different generators that have both; nonlinear Koopman)
+                                   R      F      C      P      E      N      A
+  reiterating the prompt       +1.00  +0.58  +0.55  +0.47  +0.40  +0.47  +0.49
+  computing forward            +0.58  +1.00  +0.88  +0.42  +0.48  +0.78  +0.34
+  rechecking                   +0.55  +0.88  +1.00  +0.43  +0.47  +0.73  +0.37
+  predicting the outcome       +0.47  +0.42  +0.43  +1.00  +0.56  +0.51   +nan
+  evaluating the outcome       +0.40  +0.48  +0.47  +0.56  +1.00  +0.62  +0.48
+  preparing next computation   +0.47  +0.78  +0.73  +0.51  +0.62  +1.00  +0.31
+  preparing the response       +0.49  +0.34  +0.37   +nan  +0.48  +0.31  +1.00
+
+===== D. success and failure: every task, predicted from the tasks of other generators (188 tasks; accuracy mean 0.61, SD 0.36)
+  mean of the other tasks      tasks 188 | error 0.324 | minus the error of the mean on the same tasks +0.000 [+0.000, +0.000] | rank correlation of the prediction with the accuracy -0.91
+  prompt text                  tasks 188 | error 0.314 | minus the error of the mean on the same tasks -0.010 [-0.045, +0.025] | rank correlation of the prediction with the accuracy +0.19
+  own response lengths         tasks 188 | error 0.208 | minus the error of the mean on the same tasks -0.117 [-0.149, -0.084] | rank correlation of the prediction with the accuracy +0.71
+  pooled nonlinear Koopman     tasks 188 | error 0.220 | minus the error of the mean on the same tasks -0.105 [-0.149, -0.059] | rank correlation of the prediction with the accuracy +0.68
+  reiterating the prompt       tasks 138 | error 0.302 | minus the error of the mean on the same tasks -0.029 [-0.080, +0.022] | rank correlation of the prediction with the accuracy +0.37
+  computing forward            tasks 176 | error 0.261 | minus the error of the mean on the same tasks -0.055 [-0.099, -0.012] | rank correlation of the prediction with the accuracy +0.54
+  rechecking                   tasks 173 | error 0.265 | minus the error of the mean on the same tasks -0.056 [-0.097, -0.016] | rank correlation of the prediction with the accuracy +0.51
+  predicting the outcome       tasks  42 | error 0.210 | minus the error of the mean on the same tasks -0.233 [-0.360, -0.087] | rank correlation of the prediction with the accuracy +0.42
+  evaluating the outcome       tasks 135 | error 0.225 | minus the error of the mean on the same tasks -0.109 [-0.165, -0.053] | rank correlation of the prediction with the accuracy +0.65
+  preparing next computation   tasks 179 | error 0.235 | minus the error of the mean on the same tasks -0.094 [-0.136, -0.048] | rank correlation of the prediction with the accuracy +0.65
+  preparing the response       tasks  22 | error 0.205 | minus the error of the mean on the same tasks -0.121 [-0.239, +0.012] | rank correlation of the prediction with the accuracy +0.71
+
+===== D. success and failure: the tasks of the two categories sealed as wholes (graphs, logic), predicted from the open tasks (26 tasks; accuracy mean 0.72, SD 0.27)
+  mean of the other tasks      tasks  26 | error 0.272 | minus the error of the mean on the same tasks +0.000 [+0.000, +0.000] | rank correlation of the prediction with the accuracy +nan
+  prompt text                  tasks  26 | error 0.354 | minus the error of the mean on the same tasks +0.082 [-0.014, +0.178] | rank correlation of the prediction with the accuracy +0.04
+  own response lengths         tasks  26 | error 0.207 | minus the error of the mean on the same tasks -0.065 [-0.153, +0.034] | rank correlation of the prediction with the accuracy +0.48
+  pooled nonlinear Koopman     tasks  26 | error 0.320 | minus the error of the mean on the same tasks +0.049 [-0.049, +0.164] | rank correlation of the prediction with the accuracy +0.15
+  reiterating the prompt       tasks  26 | error 0.278 | minus the error of the mean on the same tasks +0.006 [-0.099, +0.130] | rank correlation of the prediction with the accuracy +0.48
+  computing forward            tasks  26 | error 0.360 | minus the error of the mean on the same tasks +0.089 [-0.015, +0.193] | rank correlation of the prediction with the accuracy +0.11
+  rechecking                   tasks  22 | error 0.369 | minus the error of the mean on the same tasks +0.075 [-0.011, +0.177] | rank correlation of the prediction with the accuracy +0.12
+  predicting the outcome       tasks   4 | error 0.512 | minus the error of the mean on the same tasks +nan [+nan, +nan] | rank correlation of the prediction with the accuracy +nan
+  evaluating the outcome       tasks  22 | error 0.315 | minus the error of the mean on the same tasks +0.058 [-0.046, +0.174] | rank correlation of the prediction with the accuracy +0.08
+  preparing next computation   tasks  22 | error 0.322 | minus the error of the mean on the same tasks +0.039 [-0.073, +0.166] | rank correlation of the prediction with the accuracy +0.42
+  preparing the response       tasks   1 | error 0.384 | minus the error of the mean on the same tasks +nan [+nan, +nan] | rank correlation of the prediction with the accuracy +nan

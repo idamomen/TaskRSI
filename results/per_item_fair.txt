@@ -1,0 +1,17 @@
+tasks that have all five items: 100 of 188 (63 generators) | their accuracy: mean 0.50, SD 0.35
+
+A and B. per item, on the same tasks
+  similarity under              error  minus the error of the mean   rank corr.   beside response length: rank corr. (p)
+  reiterating the prompt        0.300  -0.032 [-0.083, +0.020]            +0.39   +0.10 (0.3419)
+  computing forward             0.277  -0.055 [-0.100, -0.010]            +0.47   +0.23 (0.0238)
+  rechecking                    0.283  -0.049 [-0.092, -0.007]            +0.38   +0.07 (0.4941)
+  evaluating the outcome        0.256  -0.076 [-0.128, -0.023]            +0.51   +0.19 (0.0494)
+  preparing next computation    0.267  -0.065 [-0.111, -0.018]            +0.49   +0.14 (0.1626)
+  all run ends pooled           0.277  -0.055 [-0.105, -0.005]            +0.45   +0.17 (0.0974)
+  the mean of the other tasks   0.332
+  own response lengths          0.202  -0.130                             +0.74
+
+C. together (least squares, one generator left out at a time)
+  the five items: error 0.280, rank correlation +0.46 | weights: reiterating the prompt +0.08, computing forward +0.44, rechecking -0.46, evaluating the outcome +0.43, preparing next computation +0.26
+  the five items and response length: error 0.212, rank correlation +0.70 | against response length alone: +0.010 [-0.003, +0.024]
+  all run ends pooled and response length: error 0.208 | against response length alone: +0.006 [-0.001, +0.014]
