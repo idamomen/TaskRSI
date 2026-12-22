@@ -125,17 +125,45 @@ Each sealed task's accuracy is predicted from the 5 nearest open tasks. Error is
 | 5 nearest by the average state, 96 coordinates (the reading frozen in commit `156c74f` before unsealing) | 0.260 |
 | 5 nearest by the nonlinear Koopman operator (added afterwards) | 0.244 |
 | 5 nearest by the linear field | 0.235 |
-| The task's own response lengths, no states | 0.227 |
 | 5 nearest by the average state, 48 coordinates | 0.222 |
 
 - The frozen reading against the text: -0.072 [-0.155, +0.011]. Against the mean: -0.079 [-0.174, +0.019]. Both intervals include 0.
 - Sealed generators whose category has open generators (23 tasks): map 0.179, text 0.307, mean 0.415 (map minus text -0.128 [-0.231, -0.027]).
 - The two whole sealed categories, graphs and logic (26 tasks): map 0.331, text 0.354, mean 0.272. With no relative of a task in the map, its place says nothing about its accuracy.
-- How long the model writes predicts accuracy as well as any pooled similarity does.
+- (A comparison with response length stood here. It is withdrawn: see B3.)
 
-So pooled over a whole response, no description says whether a new part of the task space will be solved. Which similarity goes with success and which with failure has to be asked per component of the reasoning.
+These numbers were made from whole responses and for two categories only. B3 redoes the question from the start of the responses and over all categories.
 
 Logs: `results/analysis_main_open.txt`, `results/analysis_main_sealed.txt` (as fixed), `results/analysis_main_koopman_open.txt`, `results/analysis_main_koopman_sealed.txt` (Koopman operators added afterwards), `results/check_complete.txt`. Scores: `results/main_scored.csv`. Run ends (96 coordinates, layer 16) are in `runs/runends/` on the laptop and the states of all three layers in `~/TaskRSI/runs/main_*_field96_qwen/states/` on the two servers.
+
+## Success from the start of the responses (B3)
+
+Two statements made from the results above are withdrawn.
+
+- **"Response length predicts accuracy better than any similarity."** Response length is known only after the model has responded, a response at the token limit is scored wrong so the length is partly the outcome itself, and it is confounded with how much computation a task needs. The readings above were also made from whole responses, which already hold how the responses ended.
+- **"No similarity predicts success in a whole new part of the task space."** Nothing here knows what Qwen was trained on. Graph and logic tasks were held out of this map, not out of the model's training. The statement also rested on two categories only.
+
+`early_start.py` places every task from the first W generated tokens of each of its responses (the same number for every response) and predicts three things from the 5 most similar tasks of other generators: accuracy as scored, accuracy among the finished responses, and the share of finished responses. 188 tasks.
+
+| Task placed from | Accuracy as scored: error (rank correlation) | Accuracy among finished responses | No task of the same Reasoning Gym category used |
+|---|---|---|---|
+| First 50 tokens, average state | 0.260 (+0.52) | 0.247 (+0.50) | 0.254 (+0.53) |
+| First 50 tokens, nonlinear Koopman operator (300) | 0.280 (+0.44) | 0.277 (+0.36) | 0.303 (+0.30) |
+| First 100 tokens, average state | 0.250 (+0.54) | 0.238 (+0.51) | 0.258 (+0.49) |
+| First 100 tokens, nonlinear Koopman operator (300) | 0.263 (+0.51) | 0.252 (+0.47) | 0.286 (+0.42) |
+| First 200 tokens, average state | 0.250 (+0.56) | 0.238 (+0.55) | 0.247 (+0.56) |
+| First 200 tokens, nonlinear Koopman operator (300) | 0.255 (+0.55) | 0.247 (+0.53) | 0.273 (+0.47) |
+| Prompt text | 0.314 (+0.19) | 0.292 (+0.26) | 0.349 (+0.05) |
+| Mean of the other tasks | 0.324 | 0.311 | 0.334 |
+
+- Where a task lands at the start of its responses says how well the model does on it. The prompt text does not. At 200 tokens every state-based reading is better than the mean with an interval that excludes 0 (average state -0.074 [-0.117, -0.032]).
+- It holds for accuracy among the finished responses, so the token limit does not drive it.
+- It holds when no task of the same Reasoning Gym category is used. By category (first 200 tokens, average state against the mean of the other categories) it helps in 9 of 12: arithmetic 0.169 against 0.365, cognition 0.195 against 0.444, code 0.146 against 0.517, games 0.236 against 0.319, arc 0.224 against 0.336, algebra 0.177 against 0.207, algorithmic 0.318 against 0.351, logic 0.234 against 0.279, probability 0.207 against 0.384. It does not help in graphs (0.293 against 0.253), geometry (4 tasks) and induction (2 tasks).
+- From the start alone the nonlinear Koopman operator still tells tasks apart most (stands out 27.4 at 200 tokens, against 10.7 for the linear Koopman operator and 1.2 for the average state). For predicting success the average state does as well, and better with 50 tokens, where an operator has few steps to be fitted on.
+
+The "beside response length" column and the last row of the table in B2 below use the withdrawn comparison and should be read with that in mind. The other columns of that table were made from whole responses.
+
+Logs: `results/early_start_W50.txt`, `results/early_start_W100.txt`, `results/early_start_W200.txt`.
 
 ## Per item of the reasoning (B2)
 
@@ -213,3 +241,4 @@ results/             logs and tables
 
 - B1 is complete: pilot, main run and the analysis fixed in advance, then corrected (nonlinear Koopman operator as the main description).
 - B2: the reasoning marked with the seven items, the reader of the items from the state, similarity per item against success and failure.
+- B3: tasks placed from the start of their responses only; where a task lands says how well the model does on it, and the prompt text does not.

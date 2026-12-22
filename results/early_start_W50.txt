@@ -1,0 +1,64 @@
+===== the first 50 generated tokens of every response | responses 15,522, shorter than 50 tokens and left out 0 | tasks with at least 20 responses: 188 of 188 | run ends per task: median 1,139
+
+===== A. how well the start of the responses tells tasks apart (across halves)
+  reading                    same task same gen. same cat. other cat.  own task stands out
+  average state                  +0.99     +0.91     +0.13      -0.04      0.93        1.4
+  linear Koopman                 +0.73     +0.51     +0.01      -0.01      0.90       11.3
+  nonlinear Koopman, 60          +0.66     +0.45     +0.01      -0.01      0.87       12.0
+  nonlinear Koopman, 300         +0.30     +0.16     +0.00      -0.00      0.89       24.4
+
+===== B. predicted from the tasks of other generators: accuracy as scored (188 tasks, mean 0.61, SD 0.36) | error of the mean of the allowed tasks 0.324
+  average state              error 0.260 | minus the error of the mean -0.065 [-0.106, -0.025] | rank correlation with the truth +0.52
+  linear Koopman             error 0.275 | minus the error of the mean -0.049 [-0.086, -0.012] | rank correlation with the truth +0.41
+  nonlinear Koopman, 60      error 0.280 | minus the error of the mean -0.045 [-0.079, -0.009] | rank correlation with the truth +0.43
+  nonlinear Koopman, 300     error 0.280 | minus the error of the mean -0.045 [-0.079, -0.009] | rank correlation with the truth +0.44
+  prompt text                error 0.314 | minus the error of the mean -0.010 [-0.047, +0.026] | rank correlation with the truth +0.19
+
+===== B. predicted from the tasks of other generators: accuracy among the finished responses (188 tasks, mean 0.67, SD 0.35) | error of the mean of the allowed tasks 0.311
+  average state              error 0.247 | minus the error of the mean -0.063 [-0.101, -0.024] | rank correlation with the truth +0.50
+  linear Koopman             error 0.273 | minus the error of the mean -0.038 [-0.071, -0.003] | rank correlation with the truth +0.39
+  nonlinear Koopman, 60      error 0.272 | minus the error of the mean -0.039 [-0.071, -0.007] | rank correlation with the truth +0.39
+  nonlinear Koopman, 300     error 0.277 | minus the error of the mean -0.034 [-0.065, -0.003] | rank correlation with the truth +0.36
+  prompt text                error 0.292 | minus the error of the mean -0.018 [-0.053, +0.016] | rank correlation with the truth +0.26
+
+===== B. predicted from the tasks of other generators: share of finished responses (188 tasks, mean 0.86, SD 0.20) | error of the mean of the allowed tasks 0.157
+  average state              error 0.132 | minus the error of the mean -0.026 [-0.046, -0.004] | rank correlation with the truth +0.48
+  linear Koopman             error 0.131 | minus the error of the mean -0.026 [-0.045, -0.006] | rank correlation with the truth +0.55
+  nonlinear Koopman, 60      error 0.128 | minus the error of the mean -0.029 [-0.045, -0.012] | rank correlation with the truth +0.54
+  nonlinear Koopman, 300     error 0.137 | minus the error of the mean -0.020 [-0.040, +0.001] | rank correlation with the truth +0.48
+  prompt text                error 0.151 | minus the error of the mean -0.006 [-0.025, +0.012] | rank correlation with the truth +0.21
+
+===== C. predicted from tasks of other Reasoning Gym categories only (the target's own category is left out of the pool): accuracy as scored (188 tasks, mean 0.61, SD 0.36) | error of the mean of the allowed tasks 0.334
+  average state              error 0.254 | minus the error of the mean -0.079 [-0.123, -0.039] | rank correlation with the truth +0.53
+  linear Koopman             error 0.287 | minus the error of the mean -0.047 [-0.083, -0.010] | rank correlation with the truth +0.33
+  nonlinear Koopman, 60      error 0.314 | minus the error of the mean -0.020 [-0.052, +0.012] | rank correlation with the truth +0.19
+  nonlinear Koopman, 300     error 0.303 | minus the error of the mean -0.030 [-0.061, +0.001] | rank correlation with the truth +0.30
+  prompt text                error 0.349 | minus the error of the mean +0.015 [-0.018, +0.049] | rank correlation with the truth +0.05
+
+===== C. predicted from tasks of other Reasoning Gym categories only (the target's own category is left out of the pool): accuracy among the finished responses (188 tasks, mean 0.67, SD 0.35) | error of the mean of the allowed tasks 0.317
+  average state              error 0.255 | minus the error of the mean -0.063 [-0.104, -0.021] | rank correlation with the truth +0.48
+  linear Koopman             error 0.286 | minus the error of the mean -0.031 [-0.064, +0.000] | rank correlation with the truth +0.24
+  nonlinear Koopman, 60      error 0.300 | minus the error of the mean -0.017 [-0.047, +0.012] | rank correlation with the truth +0.14
+  nonlinear Koopman, 300     error 0.300 | minus the error of the mean -0.017 [-0.046, +0.010] | rank correlation with the truth +0.18
+  prompt text                error 0.320 | minus the error of the mean +0.002 [-0.031, +0.035] | rank correlation with the truth +0.10
+
+===== C. predicted from tasks of other Reasoning Gym categories only (the target's own category is left out of the pool): share of finished responses (188 tasks, mean 0.86, SD 0.20) | error of the mean of the allowed tasks 0.159
+  average state              error 0.131 | minus the error of the mean -0.028 [-0.049, -0.009] | rank correlation with the truth +0.49
+  linear Koopman             error 0.135 | minus the error of the mean -0.025 [-0.043, -0.005] | rank correlation with the truth +0.52
+  nonlinear Koopman, 60      error 0.132 | minus the error of the mean -0.027 [-0.043, -0.011] | rank correlation with the truth +0.43
+  nonlinear Koopman, 300     error 0.140 | minus the error of the mean -0.019 [-0.038, -0.000] | rank correlation with the truth +0.43
+  prompt text                error 0.169 | minus the error of the mean +0.010 [-0.008, +0.028] | rank correlation with the truth +0.05
+
+===== D. per Reasoning Gym category, its tasks predicted from the tasks of the other categories only (accuracy as scored): error of the mean of the other categories, of the average state, of the nonlinear Koopman operator (60 coordinates)
+  algebra       12 tasks, accuracy 0.79 | mean 0.207 | average state 0.146 | nonlinear Koopman 0.187
+  algorithmic   61 tasks, accuracy 0.51 | mean 0.351 | average state 0.278 | nonlinear Koopman 0.350
+  arc            5 tasks, accuracy 0.28 | mean 0.336 | average state 0.181 | nonlinear Koopman 0.304
+  arithmetic    35 tasks, accuracy 0.86 | mean 0.365 | average state 0.196 | nonlinear Koopman 0.284
+  code           4 tasks, accuracy 0.10 | mean 0.517 | average state 0.281 | nonlinear Koopman 0.478
+  cognition     13 tasks, accuracy 0.35 | mean 0.444 | average state 0.258 | nonlinear Koopman 0.367
+  games         24 tasks, accuracy 0.49 | mean 0.319 | average state 0.293 | nonlinear Koopman 0.272
+  geometry       4 tasks, accuracy 0.78 | mean 0.225 | average state 0.182 | nonlinear Koopman 0.231
+  graphs        12 tasks, accuracy 0.72 | mean 0.253 | average state 0.385 | nonlinear Koopman 0.277
+  induction      2 tasks, accuracy 0.74 | mean 0.136 | average state 0.500 | nonlinear Koopman 0.180
+  logic         14 tasks, accuracy 0.73 | mean 0.279 | average state 0.239 | nonlinear Koopman 0.331
+  probability    2 tasks, accuracy 0.99 | mean 0.384 | average state 0.073 | nonlinear Koopman 0.753
