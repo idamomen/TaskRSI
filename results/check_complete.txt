@@ -1,0 +1,4 @@
+main_a: 8864 problems | responses 8864 | missing 0 | answered twice 0 | responses without run ends 0 (a response of fewer than 5 runs has none) | hit the token limit 0.002 | share answered on the H100 server 0.500 | tasks with responses from one server only: []
+main_b: 2820 problems | responses 2820 | missing 0 | answered twice 0 | responses without run ends 0 (a response of fewer than 5 runs has none) | hit the token limit 0.051 | share answered on the H100 server 0.501 | tasks with responses from one server only: []
+main_c: 3838 problems | responses 3838 | missing 0 | answered twice 0 | responses without run ends 0 (a response of fewer than 5 runs has none) | hit the token limit 0.292 | share answered on the H100 server 0.625 | tasks with responses from one server only: []
+COMPLETE
