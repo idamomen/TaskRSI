@@ -70,6 +70,37 @@ All readings are per task: the average run-end state at layer 16, and the linear
 
 If question 1 or 2 fails, the map idea stops here. If question 3 fails, the map is a description only and should not drive training.
 
+## Results of the main run (B1)
+
+15,522 responses, every problem answered once, 36.2 million generated tokens, 8% of the responses at the token limit (29% in the long part). 188 tasks of 101 generators: 139 open tasks (75 generators) and 49 sealed tasks (26 generators). Median per task: 48 responses, 57,000 run ends. The analysis and its thresholds were committed before the data existed, and the reading for question 3 was frozen in commit `156c74f` before the sealed tasks were scored.
+
+| Question | Reading | Number | Needed | Verdict |
+|---|---|---|---|---|
+| 1a. A generator has a neighbor at least half as similar as its own two halves | linear field | 19% of the open generators (own halves 0.94, nearest other 0.35) | at least 50% | against |
+| | average state | 96% (own halves 0.99, nearest other 0.73) | | for the record |
+| 1b. The change from the easier to the harder setting is more alike for nearer generators | linear field | rank correlation +0.14 (p 0.0005); the changes of two generators are almost unrelated (cosine +0.04 for the nearest tenth of pairs) | at least +0.20 | against |
+| | average state | +0.10 (p 0.001) | | for the record |
+| 1c. Sealed graph tasks are nearer to CogEval and TSP than to 3-SAT | linear field | +0.105 [+0.033, +0.180], 83% of the tasks | above 0 | holds |
+| 1c. Sealed logic tasks are nearer to 3-SAT than to TSP | linear field | +0.175 [+0.120, +0.230], all tasks. Their nearest benchmark is SchemaBench, not 3-SAT | above 0 | holds |
+| 2. The map is more than the prompt text | linear field | text explains 0.21 of what one half of the data explains of the other | below 0.90 | holds |
+| 3. The place of a sealed task predicts its accuracy | average state, 96 coordinates (frozen) | error: map 0.260, text 0.332, mean of the open tasks 0.339; map minus text -0.072 [-0.155, +0.011]; map minus mean -0.079 [-0.174, +0.019] | both intervals below 0 | against |
+
+What question 3 looks like inside:
+
+- **Sealed generators whose category has open generators (23 tasks):** map 0.179, text 0.307, mean 0.415. The map is better than both (map minus text -0.128 [-0.231, -0.027]).
+- **The two whole sealed categories, graphs and logic (26 tasks):** map 0.331, text 0.354, mean 0.272. The place of a task says nothing about its accuracy when no relative of it is in the map.
+- **Response length alone does as well.** Accuracy predicted from a task's own share of responses at the token limit and its mean length: error 0.227 on the sealed tasks (map minus lengths +0.033 [-0.052, +0.118]) and 0.201 on the open tasks (map 0.199).
+
+By the rules fixed in advance:
+
+- Question 2 holds: the map is not a map of the text, and it is reliable (two halves of the data agree at 0.96 to 0.99).
+- Question 1 fails on two of its three parts under the linear field. With what all tasks share removed, the field of a generator is its own: no other generator comes close, and how it changes with difficulty is its own too. Under the average state almost every generator has close neighbors.
+- Question 3 fails. Where a task lands predicts its accuracy only when relatives of the task are already in the map, and no better than how long the model writes.
+
+What this run does not test: similarity taken separately for the components of the reasoning (reiterating the prompt, computing, rechecking, preparing the response and so on). Every reading here pools all run ends of a response. It also does not use the Koopman operators of the companion project, which separate tasks more than the linear field.
+
+Logs: `results/analysis_main_open.txt`, `results/analysis_main_sealed.txt`, `results/check_complete.txt`. Scores: `results/main_scored.csv`. Run ends (96 coordinates, layer 16) are in `runs/runends/` on the laptop and the states of all three layers in `~/TaskRSI/runs/main_*_field96_qwen/states/` on the two servers.
+
 ## Layout
 
 ```
@@ -88,6 +119,4 @@ results/             logs and tables
 
 ## Status
 
-- Pilot read. Main run started.
-- The analysis (`analysis.py`, `taskrsi/readings.py`) was written and committed while the main run was generating, before any of its data existed. It was run once on the pilot's open tasks to test the code (`results/analysis_pilot_open.txt`). With 4 responses per task those numbers are not results.
-- One comparison was added for the record, outside the criteria: accuracy predicted from a task's own response lengths, which needs no states. If the map does not beat it, what the map says about accuracy may be no more than how long the model writes.
+- B1 is complete: pilot, main run and the analysis fixed in advance.
