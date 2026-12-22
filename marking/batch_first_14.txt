@@ -1,0 +1,11 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_n_queens_s47.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_word_ladder_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_arc_1d_s39.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_bitwise_arithmetic_s4.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_mini_sudoku_s13.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_number_format_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_binary_alternation_s20.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_jugs_s18.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_codeio_s7.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_codeio_s1.txt

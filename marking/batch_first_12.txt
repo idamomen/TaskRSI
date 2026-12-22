@@ -1,0 +1,9 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_survo_s14.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_manipulate_matrix_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_count_primes_s28.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_group_anagrams_s36.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_ransom_note_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_word_ladder_s12.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_advanced_geometry_s21.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_power_function_s31.txt

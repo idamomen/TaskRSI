@@ -59,14 +59,15 @@ for f in glob.glob(str(HERE / "runs" / "main_*_qwen" / "*" / "traces_shard*.json
         if r["key"] in L1: T[r["key"]] = r["text"]
 key_ix = {s["key"]: i for i, s in enumerate(S)}; Z = []; M = []; RI = []; TK = []; n_resp = 0
 for f in sorted(glob.glob(str(HERE / "runs" / "runends" / "*_main_*.npz"))):
-    z = np.load(f, allow_pickle=True); keys = [str(k) for k in z["keys"]]; tr = z["trial"]; b = np.flatnonzero(np.r_[True, tr[1:] != tr[:-1], True])
+    z = np.load(f, allow_pickle=True); keys = [str(k) for k in z["keys"]]; tr = z["trial"]; b = np.flatnonzero(np.r_[True, tr[1:] != tr[:-1], True]); Zf = None; tokf = z["tok"]
     for x, y in zip(b[:-1], b[1:]):
         k = keys[tr[x]]
         if k not in L1: continue
+        if Zf is None: Zf = z["Z"]                                     # an array of an .npz file is read from disk at every access: read it once
         text = T[k]; raw = text.partition("</think>")[0]; ss = sentences(raw.replace("<think>", " " * 7)); s = S[key_ix[k]]; assert len(ss) == s["n"], (k, len(ss), s["n"])
-        ends = np.array(json.load(open(HERE / "runs" / "marking" / "spans" / f"{k}.json"))["ends"]); pos = ends[z["tok"][x:y]] - 1; starts = np.array([a for a, _ in ss]); stops = np.array([e for _, e in ss])
+        ends = np.array(json.load(open(HERE / "runs" / "marking" / "spans" / f"{k}.json"))["ends"]); pos = ends[tokf[x:y]] - 1; starts = np.array([a for a, _ in ss]); stops = np.array([e for _, e in ss])
         j = np.searchsorted(starts, pos, side="right") - 1; inside = (j >= 0) & (pos < stops[np.clip(j, 0, None)]); j2 = np.where(inside, j, np.minimum(j + 1, len(ss) - 1))          # a token between two sentences goes to the sentence that follows
-        m = np.where(pos >= len(raw), 8, L1[k][np.clip(j2, 0, len(ss) - 1)]); Z.append(z["Z"][x:y]); M.append(m.astype(np.int8)); RI.append(np.full(y - x, key_ix[k], np.int32)); TK.append(z["tok"][x:y]); n_resp += 1
+        m = np.where(pos >= len(raw), 8, L1[k][np.clip(j2, 0, len(ss) - 1)]); Z.append(Zf[x:y]); M.append(m.astype(np.int8)); RI.append(np.full(y - x, key_ix[k], np.int32)); TK.append(tokf[x:y]); n_resp += 1
 if Z:
     Z = np.concatenate(Z); M = np.concatenate(M); RI = np.concatenate(RI); TK = np.concatenate(TK)
     np.savez(HERE / "results" / "marked_runends.npz", Z=Z, mark=M, response=RI, tok=TK, keys=np.array([s["key"] for s in S]), generator=np.array([s["generator"] for s in S]), setting=np.array([s["setting"] for s in S]))

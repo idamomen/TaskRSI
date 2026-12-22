@@ -1,0 +1,7 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out2
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_advanced_geometry_s6.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_sokoban_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_emoji_mystery_s1.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_color_cube_rotation_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_kakurasu_s3.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_chain_sum_s49.txt

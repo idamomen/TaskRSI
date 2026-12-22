@@ -1,0 +1,9 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out2
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_letter_jumble_s14.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_self_reference_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_rotten_oranges_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_survo_s14.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_insertion_s16.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_tsumego_s18.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_number_format_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_needle_haystack_s45.txt

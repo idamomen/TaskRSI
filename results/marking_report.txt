@@ -1,0 +1,16 @@
+===== A. 188 sampled responses | first marking valid for 188 | second marking valid for 40 of 40 | not valid: []
+  share of the sentences per mark: reiterating the prompt 0.167 | computing forward 0.218 | rechecking 0.252 | predicting the outcome 0.039 | evaluating the outcome 0.114 | preparing next computation 0.174 | preparing the response 0.024 | none of these 0.012 (44,103 sentences)
+
+===== B. agreement of two independent markings: 40 responses, 10,632 sentences | same mark 0.876 | Cohen's kappa 0.848
+  per mark: share of the first marking's sentences that the second marking gave the same mark: reiterating the prompt 0.90 (1971) | computing forward 0.86 (2334) | rechecking 0.84 (2652) | predicting the outcome 0.85 (280) | evaluating the outcome 0.92 (1272) | preparing next computation 0.91 (1773) | preparing the response 0.76 (187) | none of these 0.85 (163)
+  first marking (rows) against second (columns), R F C P E N A O
+   R  1769    57   107     0    10    28     0     0
+   F   149  2016    57    19    16    77     0     0
+   C    56   186  2220    14    62   100    14     0
+   P     2     4     3   238    18    15     0     0
+   E     1    22    29     2  1175    29     3    11
+   N    29    55    58     4     3  1616     2     6
+   A     0     3    11     0    30     1   142     0
+   O     0     0     0     0     5    19     0   139
+
+===== C. run ends with a mark: 183,029 of 188 responses | share per mark: reiterating the prompt 0.158 | computing forward 0.196 | rechecking 0.239 | predicting the outcome 0.071 | evaluating the outcome 0.110 | preparing next computation 0.178 | preparing the response 0.027 | none of these 0.007 | in the final text 0.014

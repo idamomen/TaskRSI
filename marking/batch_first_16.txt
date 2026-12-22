@@ -1,0 +1,17 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_number_filtering_s31.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_knights_knaves_s37.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_pool_matrix_s8.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_graph_color_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_simple_equations_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_base_conversion_s4.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_mini_sudoku_s32.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_manipulate_matrix_s9.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_figlet_font_s47.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_group_anagrams_s15.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_path_star_s27.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_polynomial_multiplication_s5.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_bitwise_arithmetic_s24.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_polynomial_multiplication_s37.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_figlet_font_s69.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_polynomial_equations_s0.txt

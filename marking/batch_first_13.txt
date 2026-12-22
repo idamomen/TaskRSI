@@ -1,0 +1,10 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_largest_island_s19.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_circuit_logic_s46.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_insertion_s16.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_rotate_matrix_s3.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_tsumego_s18.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_power_function_s24.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_zebra_puzzles_s37.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_rotate_matrix_s6.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_polynomial_equations_s41.txt

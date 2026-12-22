@@ -1,0 +1,7 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_string_insertion_s29.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_course_schedule_s6.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_synthesis_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_largest_island_s7.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_rubiks_cube_s44.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_lcm_s2.txt

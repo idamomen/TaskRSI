@@ -1,0 +1,6 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out2
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_game_of_life_s15.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_sudoku_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_string_synthesis_s2.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_mahjong_puzzle_s8.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_base_conversion_s4.txt

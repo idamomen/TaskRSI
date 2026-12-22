@@ -1,0 +1,7 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_kakurasu_s3.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_binary_matrix_s46.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_rubiks_cube_s25.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_palindrome_partitioning_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_spiral_matrix_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_maze_s23.txt

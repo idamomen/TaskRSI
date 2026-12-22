@@ -1,0 +1,7 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_maze_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_rearc_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_color_cube_rotation_s47.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_futoshiki_s44.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_emoji_mystery_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_family_relationships_s141.txt

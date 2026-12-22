@@ -1,0 +1,11 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out2
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_path_star_s27.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_tower_of_hanoi_s7.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_complex_arithmetic_s38.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_count_bits_s20.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_intermediate_integration_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_leg_counting_s72.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_complex_arithmetic_s151.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_gsm_symbolic_s144.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_spell_backward_s41.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_products_s48.txt

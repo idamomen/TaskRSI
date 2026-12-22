@@ -1,0 +1,7 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_color_cube_rotation_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_bf_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_self_reference_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_letter_jumble_s14.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_self_reference_s43.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_intermediate_integration_s45.txt

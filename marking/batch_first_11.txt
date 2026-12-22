@@ -1,0 +1,9 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_count_primes_s31.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_modulo_grid_s25.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_course_schedule_s40.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_count_bits_s6.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_survo_s46.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_rotten_oranges_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_shortest_path_s36.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_decimal_chain_sum_s34.txt

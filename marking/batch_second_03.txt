@@ -1,0 +1,12 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out2
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_quantum_lock_s16.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_lcm_s2.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_rotate_matrix_s6.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_word_ladder_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_arc_1d_s39.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_manipulation_s22.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_tsumego_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_time_intervals_s23.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_number_filtering_s31.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_manipulate_matrix_s9.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_countdown_s30.txt

@@ -1,0 +1,6 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_caesar_cipher_s40.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_mahjong_puzzle_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_spiral_matrix_s16.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_emoji_mystery_s1.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_pool_matrix_s44.txt

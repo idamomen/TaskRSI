@@ -1,0 +1,6 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_cryptarithm_s26.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_ab_s12.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_dice_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_knight_swap_s9.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_decimal_arithmetic_s16.txt

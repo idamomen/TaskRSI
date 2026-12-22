@@ -1,0 +1,6 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_game_of_life_s15.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_sudoku_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_sokoban_s47.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_arc_agi_s22.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_aiw_s39.txt

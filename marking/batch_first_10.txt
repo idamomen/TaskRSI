@@ -1,0 +1,8 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_splitting_s45.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_palindrome_generation_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_binary_matrix_s40.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_rearc_s32.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_circuit_logic_s35.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_letter_jumble_s11.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_quantum_lock_s16.txt

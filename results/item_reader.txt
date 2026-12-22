@@ -1,0 +1,18 @@
+===== A. 182,664 marked run ends of 187 responses, 101 generators | share per item: reiterating the prompt 0.159 | computing forward 0.196 | rechecking 0.239 | predicting the outcome 0.071 | evaluating the outcome 0.110 | preparing next computation 0.178 | preparing the response 0.027 | none of these 0.007 | final text 0.014
+  linear: read right 0.615 (always the most frequent item: 0.239) | mean over the items of the share read right 0.624 (chance 0.111)
+     per item, share of its run ends read right / share of the run ends given that item that have it: reiterating the prompt 0.62 / 0.64 | computing forward 0.55 / 0.57 | rechecking 0.63 / 0.56 | predicting the outcome 0.54 / 0.58 | evaluating the outcome 0.57 / 0.62 | preparing next computation 0.71 / 0.71 | preparing the response 0.51 / 0.55 | none of these 0.61 / 0.70 | final text 0.87 / 0.85
+  trees: read right 0.604 (always the most frequent item: 0.239) | mean over the items of the share read right 0.561 (chance 0.111)
+     per item, share of its run ends read right / share of the run ends given that item that have it: reiterating the prompt 0.61 / 0.63 | computing forward 0.55 / 0.56 | rechecking 0.64 / 0.55 | predicting the outcome 0.50 / 0.56 | evaluating the outcome 0.57 / 0.64 | preparing next computation 0.72 / 0.72 | preparing the response 0.39 / 0.48 | none of these 0.51 / 0.44 | final text 0.58 / 0.64
+  linear reader, marked item (rows) against item read (columns), R F C P E N A O X
+   R  17986   3021   4348    454    506   2153    237    103    147
+   F   3032  19688   9304    727    945   1829    273     19     28
+   C   3533   6999  27502    984   2148   1923    483     10     68
+   P    593    835   1627   7036   1453   1279     91      2      0
+   E    652   1245   2918   1582  11440   1540    614     47     23
+   N   1756   2170   2362   1270   1334  23181    186    174      3
+   A    363    222    698    126    519    332   2470      0    129
+   O     68     13     20      8    132    290      1    824      0
+   X     71     77     43      0      4      0    150      0   2241
+
+===== B. the linear reader, fitted on all marked responses, applied to every run end of the main run
+  share of the run ends per item over all tasks (mean, smallest and largest task): reiterating the prompt 0.14 (0.01 to 0.56) | computing forward 0.20 (0.01 to 0.50) | rechecking 0.26 (0.00 to 0.59) | predicting the outcome 0.05 (0.00 to 0.56) | evaluating the outcome 0.11 (0.02 to 0.35) | preparing next computation 0.19 (0.05 to 0.43) | preparing the response 0.03 (0.00 to 0.17) | none of these 0.01 (0.00 to 0.05) | final text 0.02 (0.00 to 0.24)

@@ -1,0 +1,13 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_isomorphic_strings_s26.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_bf_s41.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_word_sorting_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_simple_geometry_s37.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_rectangle_count_s25.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_string_manipulation_s22.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_rectangle_count_s33.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_acre_s54.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_tsumego_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_time_intervals_s23.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_graph_color_s44.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_jugs_s73.txt

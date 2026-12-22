@@ -1,0 +1,6 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_sokoban_s10.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_decimal_arithmetic_s27.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_shortest_path_s40.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_binary_alternation_s30.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_tower_of_hanoi_s24.txt

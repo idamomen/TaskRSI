@@ -1,0 +1,8 @@
+OUTPUT FOLDER: /Users/idamo/Documents/TaskRSI/runs/marking/out
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_quantum_lock_s25.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_string_manipulation_s27.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_kakurasu_s3.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_n_queens_s18.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/d_arc_1d_s38.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c1_rotten_oranges_s38.txt
+/Users/idamo/Documents/TaskRSI/runs/marking/in/c0_tower_of_hanoi_s7.txt
