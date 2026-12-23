@@ -1,0 +1,37 @@
+===== 24 tasks | responses per task 48 to 200 | problems with stored prompt-reading states per task 21 to 100 | run ends inside the problem text per problem, median 15
+
+===== all the data of the target (chance: neighbor first 0.04, mean rank 12.0, category 0.50)
+  measure                               n
+  decoder, reasoning                  all   neighbor first 0.75   mean rank  2.12   category above the rest 0.63
+  decoder, prompt reading             all   neighbor first 1.00   mean rank  1.00   category above the rest 0.56
+  decoder, last prompt token          all   neighbor first 0.96   mean rank  1.04   category above the rest 0.51
+  one decoder, reasoning              all   neighbor first 0.75   mean rank  1.58   category above the rest 0.64
+  one decoder, prompt reading         all   neighbor first 1.00   mean rank  1.00   category above the rest 0.63
+  nonlinear Koopman, raw              all   neighbor first 0.92   mean rank  1.67   category above the rest 0.72
+  nonlinear Koopman, centered         all   neighbor first 0.96   mean rank  1.33   category above the rest 0.78
+  linear Koopman, raw                 all   neighbor first 0.88   mean rank  2.21   category above the rest 0.67
+  linear Koopman, centered            all   neighbor first 0.88   mean rank  1.54   category above the rest 0.75
+  cosine of A_G, raw                  all   neighbor first 0.88   mean rank  2.25   category above the rest 0.67
+  cosine of A_G, centered             all   neighbor first 0.88   mean rank  1.58   category above the rest 0.75
+  cosine of A, raw                    all   neighbor first 0.88   mean rank  2.33   category above the rest 0.67
+  cosine of A, centered               all   neighbor first 0.88   mean rank  1.58   category above the rest 0.75
+
+===== little data of the target: n responses (or n problems for prompt reading), 5 random draws each
+  one decoder, reasoning                1   neighbor first 0.69   mean rank  2.62   category above the rest 0.62
+  one decoder, prompt reading           1   neighbor first 0.99   mean rank  1.01   category above the rest 0.63
+  one decoder, reasoning                5   neighbor first 0.75   mean rank  1.61   category above the rest 0.63
+  one decoder, prompt reading           5   neighbor first 1.00   mean rank  1.00   category above the rest 0.63
+  decoder, reasoning                    5   neighbor first 0.71   mean rank  2.17   category above the rest 0.64
+  decoder, prompt reading               5   neighbor first 1.00   mean rank  1.00   category above the rest 0.62
+  decoder, last prompt token            5   neighbor first 1.00   mean rank  1.00   category above the rest 0.50
+  nonlinear Koopman, centered           5   neighbor first 0.92   mean rank  1.38   category above the rest 0.76
+  linear Koopman, centered              5   neighbor first 0.90   mean rank  1.49   category above the rest 0.75
+  cosine of A_G, centered               5   neighbor first 0.89   mean rank  1.49   category above the rest 0.74
+  one decoder, reasoning               20   neighbor first 0.74   mean rank  1.62   category above the rest 0.64
+  one decoder, prompt reading          20   neighbor first 1.00   mean rank  1.00   category above the rest 0.63
+  decoder, reasoning                   20   neighbor first 0.74   mean rank  2.13   category above the rest 0.63
+  decoder, prompt reading              20   neighbor first 1.00   mean rank  1.00   category above the rest 0.58
+  decoder, last prompt token           20   neighbor first 0.99   mean rank  1.01   category above the rest 0.50
+  nonlinear Koopman, centered          20   neighbor first 0.93   mean rank  1.32   category above the rest 0.77
+  linear Koopman, centered             20   neighbor first 0.89   mean rank  1.45   category above the rest 0.74
+  cosine of A_G, centered              20   neighbor first 0.88   mean rank  1.47   category above the rest 0.74

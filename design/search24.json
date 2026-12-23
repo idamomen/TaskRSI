@@ -1,0 +1,182 @@
+{
+ "rule": "seed 20261222: 4 Reasoning Gym categories drawn among those with at least 3 generators that have two settings and at least 20 prompts with stored prompt-reading states per setting; 3 such generators drawn in each",
+ "eligible_categories": [
+  "algebra",
+  "algorithmic",
+  "arithmetic",
+  "cognition",
+  "games",
+  "graphs",
+  "logic"
+ ],
+ "tasks": [
+  {
+   "generator": "polynomial_equations",
+   "setting": "c1",
+   "category": "algebra",
+   "problems": 54,
+   "prompts_with_states": 26
+  },
+  {
+   "generator": "polynomial_equations",
+   "setting": "d",
+   "category": "algebra",
+   "problems": 48,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "polynomial_multiplication",
+   "setting": "d",
+   "category": "algebra",
+   "problems": 58,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "polynomial_multiplication",
+   "setting": "c0",
+   "category": "algebra",
+   "problems": 50,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "simple_equations",
+   "setting": "d",
+   "category": "algebra",
+   "problems": 200,
+   "prompts_with_states": 100
+  },
+  {
+   "generator": "simple_equations",
+   "setting": "c1",
+   "category": "algebra",
+   "problems": 48,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "decimal_arithmetic",
+   "setting": "c0",
+   "category": "arithmetic",
+   "problems": 48,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "decimal_arithmetic",
+   "setting": "d",
+   "category": "arithmetic",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "decimal_chain_sum",
+   "setting": "c0",
+   "category": "arithmetic",
+   "problems": 200,
+   "prompts_with_states": 100
+  },
+  {
+   "generator": "decimal_chain_sum",
+   "setting": "d",
+   "category": "arithmetic",
+   "problems": 57,
+   "prompts_with_states": 28
+  },
+  {
+   "generator": "products",
+   "setting": "c0",
+   "category": "arithmetic",
+   "problems": 200,
+   "prompts_with_states": 100
+  },
+  {
+   "generator": "products",
+   "setting": "d",
+   "category": "arithmetic",
+   "problems": 73,
+   "prompts_with_states": 36
+  },
+  {
+   "generator": "n_queens",
+   "setting": "c0",
+   "category": "games",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "n_queens",
+   "setting": "c1",
+   "category": "games",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "survo",
+   "setting": "d",
+   "category": "games",
+   "problems": 48,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "survo",
+   "setting": "c0",
+   "category": "games",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "tower_of_hanoi",
+   "setting": "c0",
+   "category": "games",
+   "problems": 62,
+   "prompts_with_states": 32
+  },
+  {
+   "generator": "tower_of_hanoi",
+   "setting": "d",
+   "category": "games",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "course_schedule",
+   "setting": "d",
+   "category": "graphs",
+   "problems": 48,
+   "prompts_with_states": 24
+  },
+  {
+   "generator": "course_schedule",
+   "setting": "c1",
+   "category": "graphs",
+   "problems": 48,
+   "prompts_with_states": 30
+  },
+  {
+   "generator": "family_relationships",
+   "setting": "c1",
+   "category": "graphs",
+   "problems": 200,
+   "prompts_with_states": 100
+  },
+  {
+   "generator": "family_relationships",
+   "setting": "c0",
+   "category": "graphs",
+   "problems": 181,
+   "prompts_with_states": 89
+  },
+  {
+   "generator": "largest_island",
+   "setting": "d",
+   "category": "graphs",
+   "problems": 52,
+   "prompts_with_states": 28
+  },
+  {
+   "generator": "largest_island",
+   "setting": "c1",
+   "category": "graphs",
+   "problems": 48,
+   "prompts_with_states": 21
+  }
+ ]
+}

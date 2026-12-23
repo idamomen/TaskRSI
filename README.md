@@ -72,6 +72,8 @@ If question 1 or 2 fails, the map idea stops here. If question 3 fails, the map 
 
 ## Results of the main run (B1)
 
+**What "similarity" means in the sections B1, B2 and B3 below.** Every similarity there is a cosine between two fitted descriptions of tasks (average state, linear field, Koopman operators). None of them is the task similarity the project has always used, which comes from decoding: a logistic regression tells the run-end states of two tasks apart, held out by response, and similarity = 2 (1 - AUC) (`field_cogeval.py` of the CogEval analysis; here `taskrsi/decoding.py`). The decoder similarity enters in the search test further down. The B1 to B3 results have not been redone with it.
+
 15,522 responses, every problem answered once, 36.2 million generated tokens, 8% of the responses at the token limit (29% in the long part). 188 tasks of 101 generators: 139 open tasks (75 generators) and 49 sealed tasks (26 generators). Median per task: 48 responses, 57,000 run ends.
 
 ### Two errors in how the run was analyzed first
@@ -221,6 +223,38 @@ Limits: the operator of one item is fitted on a seventh of the data and is noisi
 
 Logs: `results/marking_report.txt`, `results/item_reader.txt`, `results/per_item.txt`, `results/per_item_fair.txt`.
 
+## Search test: which decoding measure finds the neighbors of a task (24 tasks)
+
+The smallest test of the search itself: one task is the target, the other 23 are the known tasks, and a measure ranks the known tasks by similarity to the target. 24 tasks = 12 Reasoning Gym generators at two difficulty settings, 3 generators in each of 4 categories (algebra, arithmetic, games, graphs), drawn by a fixed rule with seed 20261222 (`design/search24.json`). The neighbor known for certain is the same generator at its other difficulty; a weaker second level is the 4 other tasks of the target's category. Qwen, layer 16, the 48 CogEval coordinates.
+
+Before the test, `check_decoding.py` checked that `taskrsi/decoding.py` reproduces the decoding similarities the project already has for CogEval (78 pairs of tasks: rank correlation +0.987 with the stored AUCs, mean absolute difference 0.014; 15 pairs of graphs: +0.993, 0.004). The samples of run ends differ from the stored run, so agreement is up to sampling noise.
+
+States during prompt reading: the state at every prompt token, stored by a forward pass over the prompts alone (`server/make_prompt_jobs.py`, `server/run_prompt_states.sh`); only the tokens of the problem text are used (the first 91 and the last 5 prompt tokens are the same for every problem), and run ends are taken as for the responses (`server/prompt_runends.py`). The pass ran on one server only and was halted before it finished, so prompt-reading states exist for 1,014 of the 1,963 problems of these 24 tasks (21 to 100 per task; the longest prompts are the ones missing).
+
+| measure (`search_test.py`) | neighbor ranked first | mean rank of the neighbor | category above the rest |
+|---|---|---|---|
+| chance | 0.04 | 12.0 | 0.50 |
+| decoder on the reasoning states (the project's task similarity) | 0.75 | 2.12 | 0.63 |
+| decoder on the states during prompt reading | 1.00 | 1.00 | 0.56 |
+| decoder on the state at the last prompt token | 0.96 | 1.04 | 0.51 |
+| one decoder for the 23 known tasks, reasoning states | 0.75 | 1.58 | 0.64 |
+| one decoder for the 23 known tasks, prompt reading | 1.00 | 1.00 | 0.63 |
+| nonlinear Koopman operator, cosine (as fitted / mean of the known tasks subtracted) | 0.92 / 0.96 | 1.67 / 1.33 | 0.72 / 0.78 |
+| linear Koopman operator, cosine | 0.88 / 0.88 | 2.21 / 1.54 | 0.67 / 0.75 |
+| linear field A with the relaxation removed, cosine | 0.88 / 0.88 | 2.25 / 1.58 | 0.67 / 0.75 |
+| linear field A, cosine | 0.88 / 0.88 | 2.33 / 1.58 | 0.67 / 0.75 |
+| the wording of the prompt alone (TF-IDF, no model; `search_wording.py`) | 1.00 | 1.00 | 0.79 |
+
+With little data of the target (5 random draws): one decoder at prompt reading from one problem 0.99 / 1.01 / 0.63; nonlinear Koopman (mean subtracted) from 5 responses 0.92 / 1.38 / 0.76, from 20 responses 0.93 / 1.32 / 0.77; decoder on the reasoning states from 5 responses 0.71 / 2.17 / 0.64.
+
+What this shows and does not show:
+
+- Among the measures on the reasoning states, the nonlinear Koopman operator ranks the neighbors best and the pairwise decoder worst (18 of 24 neighbors first). With 24 targets, 0.96 against 0.88 is 23 against 21 targets, so the three operators are not told apart by this test.
+- At prompt reading the pairwise decoder finds the nearest task every time but gives no gradient beyond it: it tells almost any two tasks apart perfectly, so 83% of the 276 pairs have similarity below 0.02 (96% are exactly 0 at the last prompt token; on the reasoning states none is 0 and the median is 0.14). One decoder trained on all known tasks keeps some gradient (category 0.63).
+- The wording of the prompt alone does as well as or better than every latent measure on both levels. The certain neighbor shares nearly all its wording with the target, and Reasoning Gym's categories follow what the prompts are about. So this test cannot show that a latent measure follows what the model computes and not how the prompt is worded. A test for that needs tasks whose wording and computation come apart.
+
+Logs: `results/check_decoding.txt`, `results/search_test.txt`, `results/search_test.json` (every parameter, the tasks, the decoder similarity of every pair, the rank of the neighbor for every target and measure), `results/search_wording.txt`, `results/search_wording.json`.
+
 ## Layout
 
 ```
@@ -234,6 +268,8 @@ pilot_report.py      pilot: speed, lengths, checks, and the design of the main r
 pilot_states.py      pilot: stored 3-SAT states reproduced, the two servers, where the new tasks sit
 taskrsi/readings.py  per task: average state and linear field from the run ends; similarity of two tasks
 analysis.py          the three questions: open generators first (freezes the reading), then the sealed ones
+taskrsi/decoding.py  the project's task similarity from decoding (copied from field_cogeval.py); check_decoding.py reproduces the stored CogEval numbers
+search_test.py       the search on 24 tasks with every measure; search_wording.py: the wording of the prompt alone, and the spread of the decoder similarity
 results/             logs and tables
 ```
 
@@ -242,3 +278,5 @@ results/             logs and tables
 - B1 is complete: pilot, main run and the analysis fixed in advance, then corrected (nonlinear Koopman operator as the main description).
 - B2: the reasoning marked with the seven items, the reader of the items from the state, similarity per item against success and failure.
 - B3: tasks placed from the start of their responses only; where a task lands says how well the model does on it, and the prompt text does not.
+- Search test on 24 tasks: done on the laptop (decoders on reasoning states and on prompt reading, Koopman operators, field, wording of the prompt). The forward pass over the prompts is unfinished (7,928 of the 15,522 prompts have stored states, all on one server).
+- Not done: B1 to B3 with the decoder similarity in place of the cosines.

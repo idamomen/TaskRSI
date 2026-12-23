@@ -1,0 +1,2 @@
+task: 13 units ([40, 40, 40, 40, 40, 40]... responses), 78 pairs | stored AUC median 0.699, here 0.682 | rank correlation of stored and new +0.987 | Pearson +0.991 | mean absolute difference 0.0139, largest 0.0556
+graph: 6 units ([100, 228, 150, 150, 54, 78]... responses), 15 pairs | stored AUC median 0.906, here 0.910 | rank correlation of stored and new +0.993 | Pearson +0.999 | mean absolute difference 0.0041, largest 0.0213
